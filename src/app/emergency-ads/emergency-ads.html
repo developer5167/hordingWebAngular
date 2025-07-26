@@ -1,0 +1,114 @@
+<div class="container-fluid px-4 py-4 bg-light min-vh-100">
+  <!-- Header -->
+  <div class="d-flex justify-content-between align-items-start mb-4">
+    <div>
+      <h3 class="fw-bold mb-1">Emergency Advertisements</h3>
+      <small class="text-muted">Create and manage emergency broadcasts for immediate deployment</small>
+    </div>
+    <button class="btn btn-primary"><i class="bi bi-plus-circle me-1"></i> Create Emergency Ad</button>
+  </div>
+
+  <!-- Stat Cards -->
+  <div class="row g-3 mb-4">
+    <div class="col-md-3">
+      <div class="card rounded-lg border bg-card text-card-foreground shadow-sm">
+        <div class="card-body py-3 px-4">
+          <div class="card-heading-title">Active Broadcasts</div>
+          <h3 class="fw-bold mb-0">2</h3>
+          <small class="text-muted">currently running</small>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-3">
+      <div class="card rounded-lg border bg-card text-card-foreground shadow-sm">
+        <div class="card-body py-3 px-4">
+          <div class="card-heading-title">Screens Reached</div>
+          <h3 class="fw-bold mb-0">35</h3>
+          <small class="text-success">+100% of 42 online screens</small>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-3">
+      <div class="card rounded-lg border bg-card text-card-foreground shadow-sm">
+        <div class="card-body py-3 px-4">
+          <div class="card-heading-title">Average Response</div>
+          <h3 class="fw-bold mb-0">45s</h3>
+          <small class="text-muted">deployment time</small>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-3">
+      <div class="card rounded-lg border bg-card text-card-foreground shadow-sm">
+        <div class="card-body py-3 px-4">
+          <div class="card-heading-title">Success Rate</div>
+          <h3 class="fw-bold mb-0">98.2%</h3>
+          <small class="text-muted">delivery success</small>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Tabs -->
+  <ul class="nav nav-pills mb-3 px-1">
+    <li class="nav-item"><a class="nav-link active" href="#">Active Broadcasts</a></li>
+    <li class="nav-item"><a class="nav-link text-muted" href="#">Create Emergency Ad</a></li>
+    <li class="nav-item"><a class="nav-link text-muted" href="#">History</a></li>
+  </ul>
+
+  <!-- Table Header -->
+  <div class="px-1 mb-2">
+    <h6 class="fw-semibold mb-0"><i class="bi bi-broadcast-pin me-1"></i> Active Emergency Broadcasts</h6>
+    <small class="text-muted">Currently running emergency advertisements</small>
+  </div>
+
+  <!-- Table -->
+  <div class="table-responsive px-1">
+    <table class="table table-hover bg-white rounded shadow-sm">
+      <thead class="table-light">
+        <tr>
+          <th>ID</th>
+          <th>Title</th>
+          <th>Priority</th>
+          <th>Start Time</th>
+          <th>Screens Active</th>
+          <th>Created By</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>EMRG–001</td>
+          <td>
+            <strong>Traffic Alert – Road Closure</strong><br />
+            <small class="text-muted">Main Street closed due to maintenance. Use alternate routes.</small>
+          </td>
+          <td><span class="badge bg-danger">High</span></td>
+          <td>2024-01-15 10:30</td>
+          <td><i class="bi bi-broadcast-pin text-success me-1"></i> 35/42</td>
+          <td>Traffic Control</td>
+          <td>
+            <button class="btn btn-danger btn-sm">
+              <i class="bi bi-stop-circle me-1"></i> Stop
+            </button>
+          </td>
+        </tr>
+        <tr>
+          <td>EMRG–002</td>
+          <td>
+            <strong>Weather Warning – Heavy Rain</strong><br />
+            <small class="text-muted">Heavy rainfall expected. Drive safely and avoid low-lying areas.</small>
+          </td>
+          <td><span class="badge bg-warning text-dark">Medium</span></td>
+          <td>2024-01-15 09:15</td>
+          <td><i class="bi bi-broadcast-pin text-success me-1"></i> 42/42</td>
+          <td>Weather Service</td>
+          <td>
+            <button class="btn btn-danger btn-sm">
+              <i class="bi bi-stop-circle me-1"></i> Stop
+            </button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

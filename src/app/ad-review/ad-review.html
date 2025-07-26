@@ -1,0 +1,140 @@
+<div class="container-fluid px-4 py-4 bg-light min-vh-100">
+  <!-- Header -->
+  <div class="d-flex justify-content-between align-items-start mb-4">
+    <div>
+      <h3 class="fw-bold mb-1">Ad Review</h3>
+      <small class="text-muted">Review and manage advertisement submissions from advertisers</small>
+    </div>
+    <button class="btn btn-outline-secondary">
+      <i class="bi bi-download me-1"></i> Export Report
+    </button>
+  </div>
+
+  <!-- Stat Cards -->
+  <div class="row g-3 mb-4">
+    <div class="col-md-3">
+      <div class="card rounded-lg border bg-card text-card-foreground shadow-sm">
+        <div class="card-body py-3 px-4">
+          <div class="card-heading-title">Pending Review</div>
+          <h3 class="fw-bold mb-0">12</h3>
+          <small class="text-danger">-3% awaiting approval</small>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-3">
+      <div class="card rounded-lg border bg-card text-card-foreground shadow-sm">
+        <div class="card-body py-3 px-4">
+          <div class="card-heading-title">Approved Today</div>
+          <h3 class="fw-bold mb-0">8</h3>
+          <small class="text-success">+15% ready to broadcast</small>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-3">
+      <div class="card rounded-lg border bg-card text-card-foreground shadow-sm">
+        <div class="card-body py-3 px-4">
+          <div class="card-heading-title">Rejected</div>
+          <h3 class="fw-bold mb-0">2</h3>
+          <small class="text-muted">this week</small>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-3">
+      <div class="card rounded-lg border bg-card text-card-foreground shadow-sm">
+        <div class="card-body py-3 px-4">
+          <div class="card-heading-title">Total Reviewed</div>
+          <h3 class="fw-bold mb-0">156</h3>
+          <small class="text-muted">this month</small>
+        </div>
+      </div>
+    </div>
+    
+  </div>
+
+  <!-- Tab Menu -->
+  <ul class="nav nav-pills mb-3 px-1">
+    <li class="nav-item"><a class="nav-link active" href="#">Pending Review</a></li>
+    <li class="nav-item"><a class="nav-link text-muted" href="#">Approved</a></li>
+    <li class="nav-item"><a class="nav-link text-muted" href="#">Rejected</a></li>
+  </ul>
+
+  <!-- Table Header -->
+  <div class="d-flex justify-content-between align-items-center mb-2 px-1">
+    <div>
+      <h6 class="fw-semibold mb-0">Pending Advertisements</h6>
+      <small class="text-muted">Ads waiting for your review and approval</small>
+    </div>
+    <div class="input-group" style="max-width: 250px;">
+      <span class="input-group-text bg-white border-end-0"><i class="bi bi-search"></i></span>
+      <input type="text" class="form-control border-start-0" placeholder="Search ads..." />
+    </div>
+  </div>
+
+  <!-- Table -->
+  <div class="table-responsive px-1">
+    <table class="table table-hover bg-white rounded shadow-sm">
+      <thead class="table-light">
+        <tr>
+          <th>Ad ID</th>
+          <th>Title</th>
+          <th>Advertiser</th>
+          <th>Category</th>
+          <th>Priority</th>
+          <th>Duration</th>
+          <th>Submitted</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>AD001</td>
+          <td><strong>Coca Cola Summer Campaign</strong></td>
+          <td>Global Advertiser Inc.</td>
+          <td>Beverages</td>
+          <td><span class="badge bg-danger">High</span></td>
+          <td>30s</td>
+          <td><i class="bi bi-calendar-event me-1"></i>2024-01-15</td>
+          <td>
+            <div class="d-flex gap-2">
+              <button class="btn btn-outline-secondary btn-sm"><i class="bi bi-eye me-1"></i>Preview</button>
+              <button class="btn btn-success btn-sm"><i class="bi bi-check-circle me-1"></i>Approve</button>
+              <button class="btn btn-danger btn-sm"><i class="bi bi-x-circle me-1"></i>Reject</button>
+            </div>
+          </td>
+        </tr>
+        <tr>
+          <td>AD002</td>
+          <td><strong>Local Restaurant Grand Opening</strong></td>
+          <td>Food Marketing Co.</td>
+          <td>Food & Dining</td>
+          <td><span class="badge bg-secondary">Medium</span></td>
+          <td>20s</td>
+          <td><i class="bi bi-calendar-event me-1"></i>2024-01-15</td>
+          <td>
+            <div class="d-flex gap-2">
+              <button class="btn btn-outline-secondary btn-sm"><i class="bi bi-eye me-1"></i>Preview</button>
+              <button class="btn btn-success btn-sm"><i class="bi bi-check-circle me-1"></i>Approve</button>
+              <button class="btn btn-danger btn-sm"><i class="bi bi-x-circle me-1"></i>Reject</button>
+            </div>
+          </td>
+        </tr>
+        <tr>
+          <td>AD003</td>
+          <td><strong>Electronics Mega Sale</strong></td>
+          <td>Tech Ads Ltd.</td>
+          <td>Electronics</td>
+          <td><span class="badge bg-danger">High</span></td>
+          <td>25s</td>
+          <td><i class="bi bi-calendar-event me-1"></i>2024-01-14</td>
+          <td>
+            <div class="d-flex gap-2">
+              <button class="btn btn-outline-secondary btn-sm"><i class="bi bi-eye me-1"></i>Preview</button>
+              <button class="btn btn-success btn-sm"><i class="bi bi-check-circle me-1"></i>Approve</button>
+              <button class="btn btn-danger btn-sm"><i class="bi bi-x-circle me-1"></i>Reject</button>
+            </div>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

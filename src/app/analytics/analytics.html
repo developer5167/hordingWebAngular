@@ -1,0 +1,357 @@
+<div class="container-fluid py-4 px-4 bg-light min-vh-100">
+    <!-- Page Header -->
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h3 class="fw-bold mb-1">Analytics & Reports</h3>
+            <small class="text-muted">Insights and performance metrics for your digital advertising network</small>
+        </div>
+        <div class="col-md-6 text-end">
+            <select class="form-select d-inline-block w-auto me-2">
+                <option value="7days">Last 7 days</option>
+                <option value="30days" selected>Last 30 days</option>
+                <option value="90days">Last 90 days</option>
+                <option value="1year">Last year</option>
+            </select>
+            <button class="btn btn-outline-primary">
+                <i class="fas fa-download me-2"></i>Export Report
+            </button>
+        </div>
+    </div>
+
+    <!-- Stats Cards -->
+    <div class="row mb-4">
+        <div class="col-md-3 mb-3">
+            <div class="card stat-card border-0 shadow-sm">
+                <div class="card-body">
+                    <div class="d-flex align-items-center">
+                        <div class="stat-icon bg-info text-white rounded-circle me-3">
+                            <i class="fas fa-eye"></i>
+                        </div>
+                        <div>
+                            <h3 class="mb-0">2.4M</h3>
+                            <div class="card-heading-title">Total Impressions</div>
+                            <small class="text-success"><i class="fas fa-arrow-up"></i> 12.5%</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3 mb-3">
+            <div class="card stat-card border-0 shadow-sm">
+                <div class="card-body">
+                    <div class="d-flex align-items-center">
+                        <div class="stat-icon bg-success text-white rounded-circle me-3">
+                            <i class="fas fa-chart-bar"></i>
+                        </div>
+                        <div>
+                            <h3 class="mb-0">87%</h3>
+                            <div class="card-heading-title">Screen Utilization</div>
+                            <small class="text-success"><i class="fas fa-arrow-up"></i> 3.2%</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3 mb-3">
+            <div class="card stat-card border-0 shadow-sm">
+                <div class="card-body">
+                    <div class="d-flex align-items-center">
+                        <div class="stat-icon bg-primary text-white rounded-circle me-3">
+                            <i class="fas fa-trending-up"></i>
+                        </div>
+                        <div>
+                            <h3 class="mb-0">94%</h3>
+                            <div class="card-heading-title">Ad Performance</div>
+                            <small class="text-success"><i class="fas fa-arrow-up"></i> 1.8%</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3 mb-3">
+            <div class="card stat-card border-0 shadow-sm">
+                <div class="card-body">
+                    <div class="d-flex align-items-center">
+                        <div class="stat-icon bg-warning text-white rounded-circle me-3">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <div>
+                            <h3 class="mb-0">28s</h3>
+                            <div class="card-heading-title">Avg Play Duration</div>
+                            <small class="text-muted">per advertisement</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Analytics Tabs -->
+    <div class="card border-0 shadow-sm">
+        <div class="card-header bg-white">
+            <ul class="nav nav-tabs card-header-tabs" id="analyticsTabs" role="tablist">
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link active" id="overview-tab" data-bs-toggle="tab" data-bs-target="#overview"
+                        type="button" role="tab">
+                        Overview
+                    </button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link" id="screens-tab" data-bs-toggle="tab" data-bs-target="#screens"
+                        type="button" role="tab">
+                        Screen Performance
+                    </button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link" id="ads-tab" data-bs-toggle="tab" data-bs-target="#ads" type="button"
+                        role="tab">
+                        Ad Performance
+                    </button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link" id="revenue-tab" data-bs-toggle="tab" data-bs-target="#revenue"
+                        type="button" role="tab">
+                        Revenue Analytics
+                    </button>
+                </li>
+            </ul>
+        </div>
+        <div class="card-body">
+            <div class="tab-content" id="analyticsTabsContent">
+                <!-- Overview Tab -->
+                <div class="tab-pane fade show active" id="overview" role="tabpanel">
+                    <div class="row mb-4">
+                        <div class="col-md-6">
+                            <div class="card h-100">
+                                <div class="card-header">
+                                    <h6 class="mb-0">Monthly Performance Trend</h6>
+                                    <small class="text-muted">Impressions and engagement over the past 6 months</small>
+                                </div>
+                                <div class="card-body">
+                                    <div class="chart-placeholder text-center text-muted py-5">
+                                        <i class="fas fa-chart-line fa-3x mb-3"></i>
+                                        <p>Chart visualization would go here<br>
+                                            <small>(Line chart showing monthly trends)</small>
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="card h-100">
+                                <div class="card-header">
+                                    <h6 class="mb-0">Ad Category Distribution</h6>
+                                    <small class="text-muted">Breakdown of advertisements by category</small>
+                                </div>
+                                <div class="card-body">
+                                    <div class="mb-3">
+                                        <div class="d-flex justify-content-between align-items-center mb-1">
+                                            <span class="small">Food & Dining</span>
+                                            <span class="small fw-medium">35%</span>
+                                        </div>
+                                        <div class="progress" style="height: 8px;">
+                                            <div class="progress-bar bg-primary" style="width: 35%"></div>
+                                        </div>
+                                    </div>
+                                    <div class="mb-3">
+                                        <div class="d-flex justify-content-between align-items-center mb-1">
+                                            <span class="small">Electronics</span>
+                                            <span class="small fw-medium">28%</span>
+                                        </div>
+                                        <div class="progress" style="height: 8px;">
+                                            <div class="progress-bar bg-success" style="width: 28%"></div>
+                                        </div>
+                                    </div>
+                                    <div class="mb-3">
+                                        <div class="d-flex justify-content-between align-items-center mb-1">
+                                            <span class="small">Fashion</span>
+                                            <span class="small fw-medium">18%</span>
+                                        </div>
+                                        <div class="progress" style="height: 8px;">
+                                            <div class="progress-bar bg-info" style="width: 18%"></div>
+                                        </div>
+                                    </div>
+                                    <div class="mb-3">
+                                        <div class="d-flex justify-content-between align-items-center mb-1">
+                                            <span class="small">Automotive</span>
+                                            <span class="small fw-medium">12%</span>
+                                        </div>
+                                        <div class="progress" style="height: 8px;">
+                                            <div class="progress-bar bg-warning" style="width: 12%"></div>
+                                        </div>
+                                    </div>
+                                    <div class="mb-3">
+                                        <div class="d-flex justify-content-between align-items-center mb-1">
+                                            <span class="small">Others</span>
+                                            <span class="small fw-medium">7%</span>
+                                        </div>
+                                        <div class="progress" style="height: 8px;">
+                                            <div class="progress-bar bg-secondary" style="width: 7%"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-header">
+                            <h6 class="mb-0">Recent Activity</h6>
+                            <small class="text-muted">Latest events and milestones across your network</small>
+                        </div>
+                        <div class="card-body">
+                            <div class="d-flex justify-content-between align-items-center p-3 mb-3 bg-light rounded">
+                                <div>
+                                    <h6 class="mb-1">Peak viewership achieved</h6>
+                                    <small class="text-muted">Main Street Mall reached 15K impressions in 1 hour</small>
+                                </div>
+                                <div class="text-muted small">
+                                    <i class="fas fa-calendar-alt me-1"></i>2 hours ago
+                                </div>
+                            </div>
+                            <div class="d-flex justify-content-between align-items-center p-3 bg-light rounded">
+                                <div>
+                                    <h6 class="mb-1">New revenue milestone</h6>
+                                    <small class="text-muted">Monthly revenue exceeded $50K target</small>
+                                </div>
+                                <div class="text-muted small">
+                                    <i class="fas fa-calendar-alt me-1"></i>1 day ago
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Screen Performance Tab -->
+                <div class="tab-pane fade" id="screens" role="tabpanel">
+                    <div class="card">
+                        <div class="card-header">
+                            <h6 class="mb-0">Top Performing Screens</h6>
+                            <small class="text-muted">Screens with highest impressions and utilization rates</small>
+                        </div>
+                        <div class="card-body">
+                            <div class="row">
+                                <div class="col-12">
+                                    <div
+                                        class="d-flex justify-content-between align-items-center p-3 mb-3 border rounded">
+                                        <div>
+                                            <h6 class="mb-1">Main Street Mall</h6>
+                                            <small class="text-muted">345K impressions</small>
+                                        </div>
+                                        <div class="text-end">
+                                            <div class="fw-medium mb-1">$12,450</div>
+                                            <div class="d-flex align-items-center">
+                                                <div class="progress me-2" style="width: 80px; height: 8px;">
+                                                    <div class="progress-bar" style="width: 98%"></div>
+                                                </div>
+                                                <span class="small text-muted">98%</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div
+                                        class="d-flex justify-content-between align-items-center p-3 mb-3 border rounded">
+                                        <div>
+                                            <h6 class="mb-1">Airport Terminal</h6>
+                                            <small class="text-muted">298K impressions</small>
+                                        </div>
+                                        <div class="text-end">
+                                            <div class="fw-medium mb-1">$10,850</div>
+                                            <div class="d-flex align-items-center">
+                                                <div class="progress me-2" style="width: 80px; height: 8px;">
+                                                    <div class="progress-bar" style="width: 95%"></div>
+                                                </div>
+                                                <span class="small text-muted">95%</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div
+                                        class="d-flex justify-content-between align-items-center p-3 mb-3 border rounded">
+                                        <div>
+                                            <h6 class="mb-1">City Center</h6>
+                                            <small class="text-muted">267K impressions</small>
+                                        </div>
+                                        <div class="text-end">
+                                            <div class="fw-medium mb-1">$9,750</div>
+                                            <div class="d-flex align-items-center">
+                                                <div class="progress me-2" style="width: 80px; height: 8px;">
+                                                    <div class="progress-bar" style="width: 92%"></div>
+                                                </div>
+                                                <span class="small text-muted">92%</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div
+                                        class="d-flex justify-content-between align-items-center p-3 mb-3 border rounded">
+                                        <div>
+                                            <h6 class="mb-1">Shopping Plaza</h6>
+                                            <small class="text-muted">234K impressions</small>
+                                        </div>
+                                        <div class="text-end">
+                                            <div class="fw-medium mb-1">$8,650</div>
+                                            <div class="d-flex align-items-center">
+                                                <div class="progress me-2" style="width: 80px; height: 8px;">
+                                                    <div class="progress-bar" style="width: 89%"></div>
+                                                </div>
+                                                <span class="small text-muted">89%</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="d-flex justify-content-between align-items-center p-3 border rounded">
+                                        <div>
+                                            <h6 class="mb-1">Bus Station</h6>
+                                            <small class="text-muted">189K impressions</small>
+                                        </div>
+                                        <div class="text-end">
+                                            <div class="fw-medium mb-1">$7,200</div>
+                                            <div class="d-flex align-items-center">
+                                                <div class="progress me-2" style="width: 80px; height: 8px;">
+                                                    <div class="progress-bar" style="width: 85%"></div>
+                                                </div>
+                                                <span class="small text-muted">85%</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Ad Performance Tab -->
+                <div class="tab-pane fade" id="ads" role="tabpanel">
+                    <div class="card">
+                        <div class="card-header">
+                            <h6 class="mb-0">Ad Performance Metrics</h6>
+                            <small class="text-muted">Detailed analysis of advertisement effectiveness</small>
+                        </div>
+                        <div class="card-body">
+                            <div class="chart-placeholder text-center text-muted py-5">
+                                <i class="fas fa-chart-bar fa-3x mb-3"></i>
+                                <p>Detailed ad performance charts would go here<br>
+                                    <small>(Bar charts, conversion rates, engagement metrics)</small>
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Revenue Analytics Tab -->
+                <div class="tab-pane fade" id="revenue" role="tabpanel">
+                    <div class="card">
+                        <div class="card-header">
+                            <h6 class="mb-0">Revenue Analytics</h6>
+                            <small class="text-muted">Financial performance and revenue trends</small>
+                        </div>
+                        <div class="card-body">
+                            <div class="chart-placeholder text-center text-muted py-5">
+                                <i class="fas fa-dollar-sign fa-3x mb-3"></i>
+                                <p>Revenue charts and financial metrics would go here<br>
+                                    <small>(Revenue trends, client billing, profit margins)</small>
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>

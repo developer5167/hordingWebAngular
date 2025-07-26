@@ -1,0 +1,8 @@
+/* You can add global styles to this file, and also import other style files */
+.card-heading-title{
+  font-size: .875rem;
+  line-height: 1.25rem;
+  color: gray;
+  letter-spacing: -.025em;
+  padding-bottom: 10px;
+}

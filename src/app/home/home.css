@@ -1,0 +1,17 @@
+.container-fluid {
+  background-image: radial-gradient(#e9ecef 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+@media(min-width: 992px) {
+    .navbar-expand-lg .navbar-collapse {
+        display: contents !important;
+        flex-basis: auto;
+        align-content: space-around;
+        flex-direction: row;
+    }
+    h1{
+    font-family:fangsong;
+    font-size: 70px;
+
+}
+}

@@ -1,0 +1,67 @@
+<!-- sidebar.component.html -->
+<div class="col-md-12">
+    <div class="row">
+        <div class="col-md-2">
+            <div class="d-flex flex-column flex-shrink-0 p-3 text-dark bg-white shadow-sm min-vh-100"
+                style="width: 280px;">
+                <a href="#" class="d-flex align-items-center mb-3 mb-md-0 me-md-auto text-dark text-decoration-none">
+                    <span class="fs-5 fw-bold">AdScreen Pro</span>
+                </a>
+                <small class="text-muted">Prakash Ads</small>
+                <hr>
+
+                <h6 class="text-muted text-uppercase px-2 small mb-3">Main Navigation</h6>
+                <ul class="nav nav-pills flex-column mb-auto">
+                    <li class="nav-item">
+                        <a routerLink="/dashboard" class="nav-link active text-dark bg-light">
+                            <i class="bi bi-grid me-2"></i> Dashboard
+                        </a>
+                    </li>
+                    <li>
+                        <a routerLink="/manageScreens" class="nav-link text-muted">
+                            <i class="bi bi-tv me-2"></i> Screen Management
+                        </a>
+                    </li>
+                    <li>
+                        <a routerLink="/adreview" class="nav-link text-muted">
+                            <i class="bi bi-file-text me-2"></i> Ad Review
+                        </a>
+                    </li>
+                    <li>
+                        <a routerLink="/emergencyAds" class="nav-link text-muted">
+                            <i class="bi bi-exclamation-triangle me-2"></i> Emergency Ads
+                        </a>
+                    </li>
+                    <li>
+                        <a routerLink="/userManagement" class="nav-link text-muted">
+                            <i class="bi bi-people me-2"></i> User Management
+                        </a>
+                    </li>
+                    <li>
+                        <a routerLink="/analytics" class="nav-link text-muted">
+                            <i class="bi bi-bar-chart-line me-2"></i> Analytics
+                        </a>
+                    </li>
+                    <li>
+                        <a routerLink="/settings" class="nav-link text-muted">
+                            <i class="bi bi-gear me-2"></i> Settings
+                        </a>
+                    </li>
+                </ul>
+
+                <hr>
+                <div class="px-2 small text-muted">Signed in as Prakash Kumar</div>
+                <a class="btn btn-outline-dark w-100 mt-2" (click)="logout()">
+                    <i class="bi bi-box-arrow-right me-1"></i> Sign Out
+                </a>
+            </div>
+        </div>
+       
+
+        <div class="col-md-10">
+          
+            <router-outlet></router-outlet>
+            <!-- <app-side-bar></app-side-bar> -->
+        </div>
+    </div>
+</div>

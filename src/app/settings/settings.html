@@ -1,0 +1,366 @@
+<div class="container-fluid py-4 px-4 bg-light min-vh-100">
+    <!-- Page Header -->
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h3 class="fw-bold mb-1">Settings</h3>
+            <small class="text-muted">Configure your account preferences and system settings</small>
+        </div>
+    </div>
+
+    <!-- Settings Tabs -->
+    <div class="card border-0 shadow-sm">
+        <div class="card-header bg-white">
+            <ul class="nav nav-tabs card-header-tabs" id="settingsTabs" role="tablist">
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link active" id="general-tab" data-bs-toggle="tab" data-bs-target="#general"
+                        type="button" role="tab">
+                        General
+                    </button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link" id="notifications-tab" data-bs-toggle="tab" data-bs-target="#notifications"
+                        type="button" role="tab">
+                        Notifications
+                    </button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link" id="security-tab" data-bs-toggle="tab" data-bs-target="#security"
+                        type="button" role="tab">
+                        Security
+                    </button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link" id="display-tab" data-bs-toggle="tab" data-bs-target="#display"
+                        type="button" role="tab">
+                        Display Settings
+                    </button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link" id="api-tab" data-bs-toggle="tab" data-bs-target="#api" type="button"
+                        role="tab">
+                        API Configuration
+                    </button>
+                </li>
+            </ul>
+        </div>
+        <div class="card-body">
+            <div class="tab-content" id="settingsTabsContent">
+                <!-- General Tab -->
+                <div class="tab-pane fade show active" id="general" role="tabpanel">
+                    <div class="mb-4">
+                        <h5><i class="fas fa-cog me-2"></i>General Settings</h5>
+                        <p class="text-muted">Basic configuration for your account and company</p>
+                    </div>
+
+                    <form>
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <label class="form-label">Company Name</label>
+                                <input type="text" class="form-control" value="Prakash Ads">
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Contact Email</label>
+                                <input type="email" class="form-control" value="admin@prakashads.com">
+                            </div>
+                        </div>
+
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <label class="form-label">Phone Number</label>
+                                <input type="tel" class="form-control" value="+91 98765 43210">
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Timezone</label>
+                                <select class="form-select">
+                                    <option value="asia/kolkata" selected>Asia/Kolkata (IST)</option>
+                                    <option value="utc">UTC</option>
+                                    <option value="america/new_york">America/New_York (EST)</option>
+                                    <option value="europe/london">Europe/London (GMT)</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Company Address</label>
+                            <textarea class="form-control"
+                                rows="3">123 Business District, Mumbai, Maharashtra 400001, India</textarea>
+                        </div>
+
+                        <div class="d-flex justify-content-between align-items-center mb-4">
+                            <div>
+                                <h6 class="mb-1">Auto-save Changes</h6>
+                                <small class="text-muted">Automatically save configuration changes</small>
+                            </div>
+                            <div class="form-check form-switch">
+                                <input class="form-check-input" type="checkbox" checked>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-save me-2"></i>Save Changes
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Notifications Tab -->
+                <div class="tab-pane fade" id="notifications" role="tabpanel">
+                    <div class="mb-4">
+                        <h5><i class="fas fa-bell me-2"></i>Notification Preferences</h5>
+                        <p class="text-muted">Configure how you receive alerts and updates</p>
+                    </div>
+
+                    <div class="space-y-3">
+                        <div class="d-flex justify-content-between align-items-center mb-3 p-3 border rounded">
+                            <div>
+                                <h6 class="mb-1">Screen Offline Alerts</h6>
+                                <small class="text-muted">Get notified when screens go offline</small>
+                            </div>
+                            <div class="form-check form-switch">
+                                <input class="form-check-input" type="checkbox" checked>
+                            </div>
+                        </div>
+
+                        <div class="d-flex justify-content-between align-items-center mb-3 p-3 border rounded">
+                            <div>
+                                <h6 class="mb-1">New Ad Submissions</h6>
+                                <small class="text-muted">Alerts for new ads pending review</small>
+                            </div>
+                            <div class="form-check form-switch">
+                                <input class="form-check-input" type="checkbox" checked>
+                            </div>
+                        </div>
+
+                        <div class="d-flex justify-content-between align-items-center mb-3 p-3 border rounded">
+                            <div>
+                                <h6 class="mb-1">Emergency Broadcast Confirmations</h6>
+                                <small class="text-muted">Confirmations for emergency ad deployments</small>
+                            </div>
+                            <div class="form-check form-switch">
+                                <input class="form-check-input" type="checkbox" checked>
+                            </div>
+                        </div>
+
+                        <div class="d-flex justify-content-between align-items-center mb-3 p-3 border rounded">
+                            <div>
+                                <h6 class="mb-1">Revenue Milestones</h6>
+                                <small class="text-muted">Notifications for revenue targets</small>
+                            </div>
+                            <div class="form-check form-switch">
+                                <input class="form-check-input" type="checkbox">
+                            </div>
+                        </div>
+
+                        <div class="d-flex justify-content-between align-items-center mb-4 p-3 border rounded">
+                            <div>
+                                <h6 class="mb-1">Weekly Reports</h6>
+                                <small class="text-muted">Automated weekly performance reports</small>
+                            </div>
+                            <div class="form-check form-switch">
+                                <input class="form-check-input" type="checkbox" checked>
+                            </div>
+                        </div>
+                    </div>
+
+                    <hr>
+
+                    <div class="mb-4">
+                        <h6 class="mb-3">Notification Methods</h6>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="d-flex justify-content-between align-items-center p-3 border rounded">
+                                    <div class="d-flex align-items-center">
+                                        <i class="fas fa-envelope me-2"></i>
+                                        <span>Email Notifications</span>
+                                    </div>
+                                    <div class="form-check form-switch">
+                                        <input class="form-check-input" type="checkbox" checked>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="d-flex justify-content-between align-items-center p-3 border rounded">
+                                    <div class="d-flex align-items-center">
+                                        <i class="fas fa-bell me-2"></i>
+                                        <span>Push Notifications</span>
+                                    </div>
+                                    <div class="form-check form-switch">
+                                        <input class="form-check-input" type="checkbox" checked>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-save me-2"></i>Save Preferences
+                    </button>
+                </div>
+
+                <!-- Security Tab -->
+                <div class="tab-pane fade" id="security" role="tabpanel">
+                    <div class="mb-4">
+                        <h5><i class="fas fa-shield-alt me-2"></i>Security Settings</h5>
+                        <p class="text-muted">Manage your account security and access controls</p>
+                    </div>
+
+                    <form>
+                        <div class="mb-3">
+                            <label class="form-label">Current Password</label>
+                            <input type="password" class="form-control">
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">New Password</label>
+                            <input type="password" class="form-control">
+                        </div>
+                        <div class="mb-4">
+                            <label class="form-label">Confirm New Password</label>
+                            <input type="password" class="form-control">
+                        </div>
+
+                        <hr>
+
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <div>
+                                <h6 class="mb-1">Two-Factor Authentication</h6>
+                                <small class="text-muted">Add an extra layer of security to your account</small>
+                            </div>
+                            <div class="form-check form-switch">
+                                <input class="form-check-input" type="checkbox">
+                            </div>
+                        </div>
+
+                        <div class="d-flex justify-content-between align-items-center mb-4">
+                            <div>
+                                <h6 class="mb-1">Session Timeout</h6>
+                                <small class="text-muted">Automatically logout after inactivity</small>
+                            </div>
+                            <select class="form-select" style="width: 150px;">
+                                <option value="15min">15 minutes</option>
+                                <option value="30min" selected>30 minutes</option>
+                                <option value="1hour">1 hour</option>
+                                <option value="4hours">4 hours</option>
+                            </select>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-save me-2"></i>Update Security Settings
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Display Settings Tab -->
+                <div class="tab-pane fade" id="display" role="tabpanel">
+                    <div class="mb-4">
+                        <h5><i class="fas fa-desktop me-2"></i>Display Configuration</h5>
+                        <p class="text-muted">Configure default settings for your digital screens</p>
+                    </div>
+
+                    <form>
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <label class="form-label">Default Resolution</label>
+                                <select class="form-select">
+                                    <option value="1366x768">1366x768 (HD)</option>
+                                    <option value="1920x1080" selected>1920x1080 (Full HD)</option>
+                                    <option value="3840x2160">3840x2160 (4K)</option>
+                                </select>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Refresh Rate</label>
+                                <select class="form-select">
+                                    <option value="30hz">30 Hz</option>
+                                    <option value="60hz" selected>60 Hz</option>
+                                    <option value="120hz">120 Hz</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <label class="form-label">Default Brightness</label>
+                                <select class="form-select">
+                                    <option value="50">50%</option>
+                                    <option value="70">70%</option>
+                                    <option value="80" selected>80%</option>
+                                    <option value="100">100%</option>
+                                </select>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Default Volume</label>
+                                <select class="form-select">
+                                    <option value="0">Muted</option>
+                                    <option value="30">30%</option>
+                                    <option value="50">50%</option>
+                                    <option value="70" selected>70%</option>
+                                    <option value="100">100%</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="d-flex justify-content-between align-items-center mb-4">
+                            <div>
+                                <h6 class="mb-1">Auto-adjust Brightness</h6>
+                                <small class="text-muted">Automatically adjust based on ambient light</small>
+                            </div>
+                            <div class="form-check form-switch">
+                                <input class="form-check-input" type="checkbox" checked>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-save me-2"></i>Save Display Settings
+                        </button>
+                    </form>
+                </div>
+
+                <!-- API Configuration Tab -->
+                <div class="tab-pane fade" id="api" role="tabpanel">
+                    <div class="mb-4">
+                        <h5><i class="fas fa-key me-2"></i>API Configuration</h5>
+                        <p class="text-muted">Manage API keys and integration settings</p>
+                    </div>
+
+                    <form>
+                        <div class="mb-3">
+                            <label class="form-label">API Key</label>
+                            <div class="input-group">
+                                <input type="password" class="form-control" value="sk_live_..." readonly>
+                                <button class="btn btn-outline-secondary" type="button">Regenerate</button>
+                            </div>
+                            <div class="form-text">Use this key to authenticate API requests from your applications
+                            </div>
+                        </div>
+
+                        <div class="mb-4">
+                            <label class="form-label">Webhook URL</label>
+                            <input type="url" class="form-control" placeholder="https://your-app.com/webhooks">
+                            <div class="form-text">Receive real-time notifications about screen status and ad events
+                            </div>
+                        </div>
+
+                        <hr>
+
+                        <div class="mb-4">
+                            <h6 class="mb-3">API Rate Limits</h6>
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <label class="form-label">Requests per Minute</label>
+                                    <select class="form-select">
+                                        <option value="100">100</option>
+                                        <option value="500">500</option>
+                                        <option value="1000" selected>1000</option>
+                                        <option value="5000">5000</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-save me-2"></i>Save API Settings
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

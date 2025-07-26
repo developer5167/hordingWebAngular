@@ -1,0 +1,76 @@
+
+<div class="container py-5 min-vh-100 d-flex align-items-center justify-content-center">
+  <div class="card shadow-lg border-0 w-100" style="max-width: 900px; border-radius: 1rem;">
+    <div class="row g-0">
+      
+      <!-- Left section --> 
+      <div class="col-md-6 bg-light p-5 d-flex flex-column justify-content-center d-none d-lg-block" >
+        <div class="m-5">
+          <div class="bg-primary rounded-circle d-inline-block" style="width: 14px; height: 14px;"></div>
+        
+        <h3 class="fw-bold">Let us help you run your<br /> hoarding business.</h3>
+        <p class="text-muted mt-2">
+          Our registration process is quick and easy, taking<br />
+          no more than 10 minutes to complete.
+        </p>
+</div>
+        <!-- <div class="card bg-dark text-white mt-4 p-3 border-0 rounded">
+          <blockquote class="blockquote mb-2 fs-6">
+            <p>
+              “I'm impressed with the results I've seen since<br />
+              starting to use this product. I began receiving<br />
+              ads and managing devices in the first week.”
+            </p>
+          </blockquote>
+          <div class="d-flex align-items-center mt-2">
+            <img src="https://via.placeholder.com/32" class="rounded-circle me-2" alt="user" />
+            <small>Jonas Kim<br /><span class="text-muted">Product Designer</span></small>
+          </div>
+        </div> -->
+      </div>
+
+      <!-- Right section -->
+      <div class="col-md-6 p-5 bg-white">
+        <h4 class="fw-semibold">Get started</h4>
+        <p class="text-muted mb-4">Create your account now</p>
+
+        <form [formGroup]="signUpForm">
+          <div class="mb-3">
+            <label class="form-label">Company name</label>
+            <input type="text" class="form-control" placeholder="Company Name" formControlName="companyName"/>
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label">Email</label>
+            <input type="email" class="form-control" placeholder="alex@example.com" formControlName="email"/>
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label">Password</label>
+            <div class="input-group">
+              <input type="password" class="form-control" value="password123" formControlName="password"/>
+              <!-- <span class="input-group-text text-success bg-white border-start-0">Strong!</span> -->
+            </div>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Confirm password</label>
+            <div class="input-group">
+              <input type="password" class="form-control" value="password123" formControlName="confirmPassword"/>
+              <!-- <span class="input-group-text text-success bg-white border-start-0">Strong!</span> -->
+            </div>
+          </div>
+
+          <div class="d-grid mt-4">
+            <button class="btn btn-primary btn-lg" type="submit" (click)="submit()">Sign Up</button>
+          </div>
+
+          <p class="mt-3 text-center text-muted">
+            Have an account?
+            <a routerLink="/login" class="text-decoration-none">Login</a>
+          </p>
+        </form>
+      </div>
+
+    </div>
+  </div>
+</div>
