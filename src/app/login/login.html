@@ -34,17 +34,19 @@
         <p class="text-muted mb-4">Create your account now</p>
 
         <form [formGroup]="loginForm">
-          <div class="mb-3">
+          <div class="mb-1">
             <label class="form-label">Email</label>
             <input type="email" class="form-control" placeholder="alex@example.com" name="email" formControlName="email"/>
+            <small style="font-size: x-small;" *ngIf="errors['email']" class="text-danger">{{ errors['email'] }}</small>
           </div>
 
-          <div class="mb-3">
+          <div class="mb-1">
             <label class="form-label">Password</label>
             <div class="input-group">
-              <input type="password" class="form-control" name="password" value="password123" formControlName="password"/>
-              <span class="input-group-text text-success bg-white border-start-0">Strong!</span>
+              <input type="password" class="form-control" name="password" formControlName="password"/>
+              <!-- <span class="input-group-text text-success bg-white border-start-0">Strong!</span> -->
             </div>
+            <small style="font-size: x-small;" *ngIf="errors['password']" class="text-danger">{{ errors['password'] }}</small>
           </div>
 
           <div class="d-grid mt-4">
