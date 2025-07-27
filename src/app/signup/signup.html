@@ -35,29 +35,33 @@
         <p class="text-muted mb-4">Create your account now</p>
 
         <form [formGroup]="signUpForm">
-          <div class="mb-3">
-            <label class="form-label">Company name</label>
+          <div class="mb-1">
+            <label class="form-label" title="Company Name" id="companyName">Company name <span class="text-danger">*</span></label>
             <input type="text" class="form-control" placeholder="Company Name" formControlName="companyName"/>
+            <small style="font-size: x-small;" *ngIf="errors['companyName']" class="text-danger">{{ errors['companyName'] }}</small>
           </div>
 
-          <div class="mb-3">
-            <label class="form-label">Email</label>
+          <div class="mb-1">
+            <label class="form-label" title="Email" id="email">Email <span class="text-danger">*</span></label>
             <input type="email" class="form-control" placeholder="alex@example.com" formControlName="email"/>
+            <small style="font-size: x-small;" *ngIf="errors['email']" class="text-danger">{{ errors['email'] }}</small>
           </div>
 
-          <div class="mb-3">
-            <label class="form-label">Password</label>
+          <div class="mb-1">
+            <label class="form-label" title="Password" id="password">Password <span class="text-danger">*</span></label>
             <div class="input-group">
-              <input type="password" class="form-control" value="password123" formControlName="password"/>
+              <input type="password" class="form-control" value="" formControlName="password"/>
               <!-- <span class="input-group-text text-success bg-white border-start-0">Strong!</span> -->
             </div>
+            <small style="font-size: x-small;" *ngIf="errors['password']" class="text-danger">{{ errors['password'] }}</small>
           </div>
-          <div class="mb-3">
-            <label class="form-label">Confirm password</label>
+          <div class="mb-1">
+            <label class="form-label" title="Confirm password" id="confirmPassword">Confirm password <span class="text-danger">*</span></label>
             <div class="input-group">
-              <input type="password" class="form-control" value="password123" formControlName="confirmPassword"/>
+              <input type="password" class="form-control" value="" formControlName="confirmPassword"/>
               <!-- <span class="input-group-text text-success bg-white border-start-0">Strong!</span> -->
             </div>
+            <small style="font-size: x-small;" *ngIf="errors['confirmPassword']" class="text-danger">{{ errors['confirmPassword'] }}</small>
           </div>
 
           <div class="d-grid mt-4">
