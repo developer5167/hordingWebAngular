@@ -1,8 +1,52 @@
 /* You can add global styles to this file, and also import other style files */
-.card-heading-title{
+.card-heading-title {
   font-size: .875rem;
   line-height: 1.25rem;
   color: gray;
   letter-spacing: -.025em;
   padding-bottom: 10px;
+}
+
+.fontHeadingStyle1 {
+  font-size: 25px;
+  line-height: 1.25rem;
+  letter-spacing: -.025em;
+  font-weight: 600;
+}
+
+.fontSubTitleStyle1 {
+  padding-top: 5px;
+  font-size: 12px;
+  line-height: 1.25rem;
+  letter-spacing: -.025em;
+}
+
+.border-card {
+
+  border-style: solid;
+  border-color: rgb(236, 233, 233);
+  border-radius: 10px;
+}
+
+.fontHeadingStyle2 {
+  font-size: 14px;
+  line-height: 1.25rem;
+  letter-spacing: -.025em;
+  font-weight: 600;
+}
+.fontSubTitleStyle2 {
+  color: #898787;
+  font-size: 12px;
+  line-height: 1.25rem;
+  letter-spacing: -.025em;
+}
+a{
+  text-decoration:none; 
+  color: gray;
+   font-size: 14px;
+}
+a:hover{
+  text-decoration:none; 
+  color: rgb(0, 205, 130);
+   font-size: 14px;
 }
