@@ -56,59 +56,61 @@
   </ul>
 
   <!-- Table Header -->
-  <div class="px-1 mb-2">
-    <h6 class="fw-semibold mb-0"><i class="bi bi-broadcast-pin me-1"></i> Active Emergency Broadcasts</h6>
-    <small class="text-muted">Currently running emergency advertisements</small>
-  </div>
 
-  <!-- Table -->
-  <div class="table-responsive px-1">
-    <table class="table table-hover bg-white rounded shadow-sm">
-      <thead class="table-light">
-        <tr>
-          <th>ID</th>
-          <th>Title</th>
-          <th>Priority</th>
-          <th>Start Time</th>
-          <th>Screens Active</th>
-          <th>Created By</th>
-          <th>Actions</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td>EMRG–001</td>
-          <td>
-            <strong>Traffic Alert – Road Closure</strong><br />
-            <small class="text-muted">Main Street closed due to maintenance. Use alternate routes.</small>
-          </td>
-          <td><span class="badge bg-danger">High</span></td>
-          <td>2024-01-15 10:30</td>
-          <td><i class="bi bi-broadcast-pin text-success me-1"></i> 35/42</td>
-          <td>Traffic Control</td>
-          <td>
-            <button class="btn btn-danger btn-sm">
-              <i class="bi bi-stop-circle me-1"></i> Stop
-            </button>
-          </td>
-        </tr>
-        <tr>
-          <td>EMRG–002</td>
-          <td>
-            <strong>Weather Warning – Heavy Rain</strong><br />
-            <small class="text-muted">Heavy rainfall expected. Drive safely and avoid low-lying areas.</small>
-          </td>
-          <td><span class="badge bg-warning text-dark">Medium</span></td>
-          <td>2024-01-15 09:15</td>
-          <td><i class="bi bi-broadcast-pin text-success me-1"></i> 42/42</td>
-          <td>Weather Service</td>
-          <td>
-            <button class="btn btn-danger btn-sm">
-              <i class="bi bi-stop-circle me-1"></i> Stop
-            </button>
-          </td>
-        </tr>
-      </tbody>
-    </table>
+  <div class="card p-4">
+    <div class="px-1 mb-2">
+      <h4 class="fw-semibold mb-0"><i class="bi bi-broadcast-pin me-1"></i> Active Emergency Broadcasts</h4>
+      <small class="text-muted">Currently running emergency advertisements</small>
+    </div>
+
+    <!-- Table -->
+    <div class="table-responsive px-1">
+      <table class="table table-hover bg-white rounded">
+        <thead class="table-light">
+          <tr>
+            <th><div class="fontSubTitleStyle2">ID</div></th>
+            <th><div class="fontSubTitleStyle2">Title</div></th>
+            <th><div class="fontSubTitleStyle2">Priority</div></th>
+            <th><div class="fontSubTitleStyle2">Start Time</div></th>
+            <th><div class="fontSubTitleStyle2">Screens Active</div></th>
+            <th><div class="fontSubTitleStyle2">Created By</div></th>
+            <th><div class="fontSubTitleStyle2">Actions</div></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="row-spacing">
+            <td>EMRG–001</td>
+            <td>
+              Traffic Alert – Road Closure<br />
+              <small class="text-muted">Main Street closed due to maintenance. Use alternate routes.</small>
+            </td>
+            <td><span class="badge bg-danger">High</span></td>
+            <td>2024-01-15 10:30</td>
+            <td><i class="bi bi-broadcast-pin text-success me-1"></i> 35/42</td>
+            <td>Traffic Control</td>
+            <td>
+              <button class="btn btn-danger btn-sm">
+                <i class="bi bi-stop-circle me-1"></i> Stop
+              </button>
+            </td>
+          </tr>
+          <tr class="row-spacing">
+            <td>EMRG–002</td>
+            <td>
+              Weather Warning – Heavy Rain<br />
+              <small class="text-muted">Heavy rainfall expected. Drive safely and avoid low-lying areas.</small>
+            </td>
+            <td><span class="badge bg-warning text-dark">Medium</span></td>
+            <td>2024-01-15 09:15</td>
+            <td><i class="bi bi-broadcast-pin text-success me-1"></i> 42/42</td>
+            <td>Weather Service</td>
+            <td>
+              <button class="btn btn-danger btn-sm">
+                <i class="bi bi-stop-circle me-1"></i> Stop
+              </button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
   </div>
-</div>

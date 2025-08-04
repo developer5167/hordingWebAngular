@@ -1,0 +1,215 @@
+2025-07-28 21:48:28.879 IST [53163] LOG:  starting PostgreSQL 14.15 (Homebrew) on x86_64-apple-darwin23.6.0, compiled by Apple clang version 16.0.0 (clang-1600.0.26.4), 64-bit
+2025-07-28 21:48:28.881 IST [53163] LOG:  listening on IPv6 address "::1", port 5432
+2025-07-28 21:48:28.881 IST [53163] LOG:  listening on IPv4 address "127.0.0.1", port 5432
+2025-07-28 21:48:28.882 IST [53163] LOG:  listening on Unix socket "/tmp/.s.PGSQL.5432"
+2025-07-28 21:48:28.910 IST [53164] LOG:  database system was shut down at 2025-07-23 19:40:10 IST
+2025-07-28 21:48:28.921 IST [53163] LOG:  database system is ready to accept connections
+2025-07-28 22:03:00.017 IST [53421] ERROR:  syntax error at or near "ad" at character 20
+2025-07-28 22:03:00.017 IST [53421] STATEMENT:  alter table  users ad column tokens varchar
+2025-07-28 22:08:20.473 IST [53421] ERROR:  column "isactive" of relation "users" already exists
+2025-07-28 22:08:20.473 IST [53421] STATEMENT:  alter table  users add column isactive boolean
+	
+2025-07-28 22:08:30.283 IST [53421] ERROR:  syntax error at or near "boolean" at character 42
+2025-07-28 22:08:30.283 IST [53421] STATEMENT:  alter table  users alter column isactive boolean
+	
+2025-07-28 22:08:55.682 IST [53421] ERROR:  syntax error at or near "isactive" at character 8
+2025-07-28 22:08:55.682 IST [53421] STATEMENT:  delete isactive from users
+2025-07-28 22:09:00.648 IST [53421] ERROR:  syntax error at or near "isactive" at character 6
+2025-07-28 22:09:00.648 IST [53421] STATEMENT:  drop isactive from users
+2025-07-28 22:09:11.192 IST [53421] ERROR:  syntax error at or near "delete" at character 20
+2025-07-28 22:09:11.192 IST [53421] STATEMENT:  alter table  users delete column isactive 
+	
+2025-07-28 22:44:52.392 IST [55853] ERROR:  relation "hording_users" does not exist at character 28
+2025-07-28 22:44:52.392 IST [55853] STATEMENT:  SELECT count(*) email from hording_users where email=$1
+2025-07-28 22:45:37.085 IST [53421] ERROR:  syntax error at or near "table" at character 8
+2025-07-28 22:45:37.085 IST [53421] STATEMENT:  update table users set email = 'krupasamuel5167@gmail.com' where client_id = '7a8ebf2f-f5cc-46fd-aac4-2940ada82812'
+2025-07-28 22:45:50.795 IST [55853] ERROR:  relation "hording_users" does not exist at character 28
+2025-07-28 22:45:50.795 IST [55853] STATEMENT:  SELECT count(*) email from hording_users where email=$1
+2025-07-28 22:51:21.943 IST [56524] ERROR:  column "created_at" does not exist at character 124
+2025-07-28 22:51:21.943 IST [56524] STATEMENT:  select otp from otp where email='krupasamuel5167@gmail.com' and client_id ='7a8ebf2f-f5cc-46fd-aac4-2940ada82812' order by created_at desc limit 1
+2025-07-28 22:52:45.336 IST [56702] ERROR:  column "created_at" does not exist at character 124
+2025-07-28 22:52:45.336 IST [56702] STATEMENT:  select otp from otp where email='krupasamuel5167@gmail.com' and client_id ='7a8ebf2f-f5cc-46fd-aac4-2940ada82812' order by created_at desc limit 1
+2025-07-28 22:53:09.925 IST [56702] LOG:  could not receive data from client: Connection reset by peer
+2025-07-28 22:53:21.286 IST [56763] ERROR:  column "created_at" does not exist at character 124
+2025-07-28 22:53:21.286 IST [56763] STATEMENT:  select otp from otp where email='krupasamuel5167@gmail.com' and client_id ='7a8ebf2f-f5cc-46fd-aac4-2940ada82812' order by created_at desc limit 1
+2025-07-28 22:54:07.201 IST [53421] ERROR:  syntax error at or near "DEFAULT" at character 40
+2025-07-28 22:54:07.201 IST [53421] STATEMENT:  alter table  otp add column created_at DEFAULT NOW()
+	
+2025-07-28 22:54:39.063 IST [56763] LOG:  could not receive data from client: Connection reset by peer
+2025-07-28 23:16:00.568 IST [57687] ERROR:  column "password" of relation "users" does not exist at character 18
+2025-07-28 23:16:00.568 IST [57687] STATEMENT:  Update users set password=$1,tokens=$2 where email=$3 and client_id = $4
+2025-07-28 23:16:30.447 IST [57687] LOG:  could not receive data from client: Connection reset by peer
+2025-07-28 23:39:19.116 IST [58591] ERROR:  syntax error at or near "advertiser" at character 94
+2025-07-28 23:39:19.116 IST [58591] STATEMENT:  select count(*) from users where client_id ='7a8ebf2f-f5cc-46fd-aac4-2940ada82812 and role!='advertiser'
+2025-07-28 23:39:39.375 IST [58591] ERROR:  syntax error at or near "advertiser" at character 94
+2025-07-28 23:39:39.375 IST [58591] STATEMENT:  select count(*) from users where client_id ='7a8ebf2f-f5cc-46fd-aac4-2940ada82812 and role!='advertiser'
+2025-07-28 23:40:07.999 IST [58660] ERROR:  syntax error at or near "advertiser" at character 94
+2025-07-28 23:40:07.999 IST [58660] STATEMENT:  select count(*) from users where client_id ='7a8ebf2f-f5cc-46fd-aac4-2940ada82812 and role!='advertiser'
+2025-07-28 23:47:04.740 IST [53163] LOG:  received smart shutdown request
+2025-07-28 23:47:04.742 IST [53163] LOG:  background worker "logical replication launcher" (PID 53170) exited with exit code 1
+2025-07-28 23:47:04.742 IST [53165] LOG:  shutting down
+2025-07-28 23:47:04.753 IST [53163] LOG:  database system is shut down
+2025-07-29 12:42:11.459 IST [3606] LOG:  starting PostgreSQL 14.15 (Homebrew) on x86_64-apple-darwin23.6.0, compiled by Apple clang version 16.0.0 (clang-1600.0.26.4), 64-bit
+2025-07-29 12:42:11.462 IST [3606] LOG:  listening on IPv4 address "127.0.0.1", port 5432
+2025-07-29 12:42:11.462 IST [3606] LOG:  listening on IPv6 address "::1", port 5432
+2025-07-29 12:42:11.463 IST [3606] LOG:  listening on Unix socket "/tmp/.s.PGSQL.5432"
+2025-07-29 12:42:11.489 IST [3607] LOG:  database system was shut down at 2025-07-28 23:47:04 IST
+2025-07-29 12:42:11.500 IST [3606] LOG:  database system is ready to accept connections
+2025-07-29 14:20:00.103 IST [5837] ERROR:  relation "client" does not exist at character 15
+2025-07-29 14:20:00.103 IST [5837] STATEMENT:  select * from client
+2025-07-29 14:20:02.599 IST [5837] ERROR:  syntax error at or near "select" at character 121
+2025-07-29 14:20:02.599 IST [5837] STATEMENT:  SELECT tokens FROM users WHERE email='krupasamuel5167@gmail.com' and client_id = '7a8ebf2f-f5cc-46fd-aac4-2940ada82812'
+	select * from clients
+2025-07-29 14:21:55.936 IST [5837] ERROR:  syntax error at or near "[" at character 37
+2025-07-29 14:21:55.936 IST [5837] STATEMENT:  update clients set client_domains = ['example.com']
+2025-07-29 14:44:46.631 IST [7437] ERROR:  column "client_domains" does not exist at character 35
+2025-07-29 14:44:46.631 IST [7437] STATEMENT:  SELECT email,tokens,password_hash,client_domains FROM users WHERE client_id=$1 and email=$2
+2025-07-31 15:38:28.089 IST [93373] ERROR:  invalid input syntax for type uuid: "DID-12345" at character 269
+2025-07-31 15:38:28.089 IST [93373] STATEMENT:  INSERT INTO ads (
+	    id, client_id, user_id, device_id, title, description, media_type, media_url, start_time, end_time
+	) VALUES (
+	    '00000000-0000-0000-0000-000000000031',
+	    '7a8ebf2f-f5cc-46fd-aac4-2940ada82812',
+	    '00000000-0000-0000-0000-000000000011',
+	    'DID-12345',
+	    'Summer Sale',
+	    'Up to 50% off!',
+	    'video',
+	    'https://cdn.adserver.com/summer-sale.mp4',
+	    '2024-07-20 10:00',
+	    '2024-07-25 21:00'
+	);
+2025-07-31 15:38:44.563 IST [93373] ERROR:  insert or update on table "ads" violates foreign key constraint "ads_user_id_fkey"
+2025-07-31 15:38:44.563 IST [93373] DETAIL:  Key (user_id)=(00000000-0000-0000-0000-000000000011) is not present in table "users".
+2025-07-31 15:38:44.563 IST [93373] STATEMENT:  INSERT INTO ads (
+	    id, client_id, user_id, device_id, title, description, media_type, media_url, start_time, end_time
+	) VALUES (
+	    '00000000-0000-0000-0000-000000000031',
+	    '7a8ebf2f-f5cc-46fd-aac4-2940ada82812',
+	    '00000000-0000-0000-0000-000000000011',
+	    '00000000-0000-0000-0000-000000000021',
+	    'Summer Sale',
+	    'Up to 50% off!',
+	    'video',
+	    'https://cdn.adserver.com/summer-sale.mp4',
+	    '2024-07-20 10:00',
+	    '2024-07-25 21:00'
+	);
+2025-07-31 15:39:09.149 IST [93373] ERROR:  insert or update on table "ads" violates foreign key constraint "ads_user_id_fkey"
+2025-07-31 15:39:09.149 IST [93373] DETAIL:  Key (user_id)=(00000000-0000-0000-0000-000000000011) is not present in table "users".
+2025-07-31 15:39:09.149 IST [93373] STATEMENT:  INSERT INTO ads (
+	    id, client_id, user_id, device_id, title, description, media_type, media_url, start_time, end_time
+	) VALUES (
+	    '73e0680c-da2f-420d-9196-379f320b01fb',
+	    '7a8ebf2f-f5cc-46fd-aac4-2940ada82812',
+	    '00000000-0000-0000-0000-000000000011',
+	    '00000000-0000-0000-0000-000000000021',
+	    'Summer Sale',
+	    'Up to 50% off!',
+	    'video',
+	    'https://cdn.adserver.com/summer-sale.mp4',
+	    '2024-07-20 10:00',
+	    '2024-07-25 21:00'
+	);
+2025-07-31 15:39:47.938 IST [93373] ERROR:  insert or update on table "ads" violates foreign key constraint "ads_device_id_fkey"
+2025-07-31 15:39:47.938 IST [93373] DETAIL:  Key (device_id)=(00000000-0000-0000-0000-000000000021) is not present in table "devices".
+2025-07-31 15:39:47.938 IST [93373] STATEMENT:  
+	INSERT INTO ads (
+	    id, client_id, user_id, device_id, title, description, media_type, media_url, start_time, end_time
+	) VALUES (
+	    '00000000-0000-0000-0000-000000000011',
+	    '7a8ebf2f-f5cc-46fd-aac4-2940ada82812',
+	    '73e0680c-da2f-420d-9196-379f320b01fb',
+	    '00000000-0000-0000-0000-000000000021',
+	    'Summer Sale',
+	    'Up to 50% off!',
+	    'video',
+	    'https://cdn.adserver.com/summer-sale.mp4',
+	    '2024-07-20 10:00',
+	    '2024-07-25 21:00'
+	);
+2025-07-31 15:39:57.080 IST [93373] ERROR:  relation "device" does not exist at character 15
+2025-07-31 15:39:57.080 IST [93373] STATEMENT:  select * from device
+	
+2025-07-31 15:57:30.659 IST [93373] ERROR:  INSERT has more target columns than expressions at character 48
+2025-07-31 15:57:30.659 IST [93373] STATEMENT:  INSERT INTO devices (id, client_id, device_id, location)
+	VALUES (
+	   
+	    '7a8ebf2f-f5cc-46fd-aac4-2940ada82812',
+	    'DID-1234',
+	    'City Mall, Pune'
+	);
+2025-07-31 16:48:27.200 IST [93373] ERROR:  duplicate key value violates unique constraint "ads_pkey"
+2025-07-31 16:48:27.200 IST [93373] DETAIL:  Key (id)=(00000000-0000-0000-0000-000000000012) already exists.
+2025-07-31 16:48:27.200 IST [93373] STATEMENT:  INSERT INTO ads (
+	    id, client_id, user_id, device_id, title, description, media_type, media_url, start_time, end_time
+	) VALUES (
+	    '00000000-0000-0000-0000-000000000012',
+	    '7a8ebf2f-f5cc-46fd-aac4-2940ada82812',
+	    '73e0680c-da2f-420d-9196-379f320b01fb',
+	    '29759595-e68c-463c-ac92-4d0adcf5d227',
+	    'Summer Sale',
+	    'Up to 50% off!',
+	    'video',
+	    'https://cdn.adserver.com/summer-sale.mp4',
+	    '2024-07-20 10:00',
+	    '2024-07-25 21:00'
+	);
+2025-07-31 17:04:35.039 IST [93373] ERROR:  duplicate key value violates unique constraint "ads_pkey"
+2025-07-31 17:04:35.039 IST [93373] DETAIL:  Key (id)=(00000000-0000-0000-0000-000000000012) already exists.
+2025-07-31 17:04:35.039 IST [93373] STATEMENT:  INSERT INTO ads (
+	    id, client_id, user_id, device_id, title, description, media_type, media_url, start_time, end_time
+	) VALUES (
+	    '00000000-0000-0000-0000-000000000012',
+	    '7a8ebf2f-f5cc-46fd-aac4-2940ada82812',
+	    '73e0680c-da2f-420d-9196-379f320b01fb',
+	    '29759595-e68c-463c-ac92-4d0adcf5d227',
+	    'Summer Sale',
+	    'Up to 50% off!',
+	    'video',
+	    'https://cdn.adserver.com/summer-sale.mp4',
+	    '2024-07-20 10:00',
+	    '2024-07-25 21:00'
+	);
+2025-07-31 17:06:50.395 IST [93373] ERROR:  duplicate key value violates unique constraint "ads_pkey"
+2025-07-31 17:06:50.395 IST [93373] DETAIL:  Key (id)=(00000000-0000-0000-0000-000000000015) already exists.
+2025-07-31 17:06:50.395 IST [93373] STATEMENT:  INSERT INTO ads (
+	    id, client_id, user_id, device_id, title, description, media_type, media_url, start_time, end_time
+	) VALUES (
+	    '00000000-0000-0000-0000-000000000015',
+	    '7a8ebf2f-f5cc-46fd-aac4-2940ada82812',
+	    '73e0680c-da2f-420d-9196-379f320b01fb',
+	    '29759595-e68c-463c-ac92-4d0adcf5d227',
+	    'Summer Sale',
+	    'Up to 50% off!',
+	    'video',
+	    'https://cdn.adserver.com/summer-sale.mp4',
+	    '2025-07-31 10:00',
+	    '2025-07-30 10:00'
+	);
+2025-07-31 17:06:58.152 IST [93373] ERROR:  duplicate key value violates unique constraint "ads_pkey"
+2025-07-31 17:06:58.152 IST [93373] DETAIL:  Key (id)=(00000000-0000-0000-0000-000000000017) already exists.
+2025-07-31 17:06:58.152 IST [93373] STATEMENT:  INSERT INTO ads (
+	    id, client_id, user_id, device_id, title, description, media_type, media_url, start_time, end_time
+	) VALUES (
+	    '00000000-0000-0000-0000-000000000017',
+	    '7a8ebf2f-f5cc-46fd-aac4-2940ada82812',
+	    '73e0680c-da2f-420d-9196-379f320b01fb',
+	    '29759595-e68c-463c-ac92-4d0adcf5d227',
+	    'Summer Sale',
+	    'Up to 50% off!',
+	    'video',
+	    'https://cdn.adserver.com/summer-sale.mp4',
+	    '2025-07-31 10:00',
+	    '2025-07-30 10:00'
+	);
+2025-07-31 17:42:38.023 IST [98913] ERROR:  syntax error at or near "a8ebf2f" at character 36
+2025-07-31 17:42:38.023 IST [98913] STATEMENT:  select * from ads where client_id=7a8ebf2f-f5cc-46fd-aac4-2940ada82812 order by created_at limit 4
+2025-07-31 17:46:04.562 IST [99578] ERROR:  syntax error at or near "a8ebf2f" at character 36
+2025-07-31 17:46:04.562 IST [99578] STATEMENT:  select * from ads where client_id=7a8ebf2f-f5cc-46fd-aac4-2940ada82812 order by created_at limit 4
+2025-07-31 17:46:38.390 IST [99658] ERROR:  syntax error at or near "a8ebf2f" at character 36
+2025-07-31 17:46:38.390 IST [99658] STATEMENT:  select * from ads where client_id=7a8ebf2f-f5cc-46fd-aac4-2940ada82812 order by created_at limit 4
+2025-08-01 15:26:45.671 IST [37774] ERROR:  unterminated quoted string at or near "'7a8ebf2f-f5cc-46fd-aac4-2940ada82812 " at character 63
+2025-08-01 15:26:45.671 IST [37774] STATEMENT:  select name,subscription_status from clients where client_id ='7a8ebf2f-f5cc-46fd-aac4-2940ada82812 
+2025-08-01 15:27:08.837 IST [37947] ERROR:  column "client_id" does not exist at character 52
+2025-08-01 15:27:08.837 IST [37947] STATEMENT:  select name,subscription_status from clients where client_id ='7a8ebf2f-f5cc-46fd-aac4-2940ada82812' 

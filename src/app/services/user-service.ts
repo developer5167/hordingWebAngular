@@ -36,5 +36,11 @@ export class UserService {
   getScreenStatus():Observable<any>{
     return this.http.get(this.apiUrl+'/getScreenStatus',{headers:this.getDataWithHeaders()})
   }
+  getScreenManagementCounts():Observable<any>{
+    return this.http.get(this.apiUrl+'/getScreenManagementCounts',{headers:this.getDataWithHeaders()})
+  }
+  getAllScreensData():Observable<any>{
+    return this.http.get(this.apiUrl+'/getAllScreensData',{headers:this.getDataWithHeaders()})
+  }
   
 }

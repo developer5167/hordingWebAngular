@@ -57,11 +57,12 @@
     <li class="nav-item"><a class="nav-link text-muted" href="#">Approved</a></li>
     <li class="nav-item"><a class="nav-link text-muted" href="#">Rejected</a></li>
   </ul>
+    <div class="card p-4">
 
   <!-- Table Header -->
   <div class="d-flex justify-content-between align-items-center mb-2 px-1">
     <div>
-      <h6 class="fw-semibold mb-0">Pending Advertisements</h6>
+      <h4 class="fw-semibold mb-0">Pending Advertisements</h4>
       <small class="text-muted">Ads waiting for your review and approval</small>
     </div>
     <div class="input-group" style="max-width: 250px;">
@@ -72,23 +73,23 @@
 
   <!-- Table -->
   <div class="table-responsive px-1">
-    <table class="table table-hover bg-white rounded shadow-sm">
+    <table class="table table-hover bg-white rounded">
       <thead class="table-light">
         <tr>
-          <th>Ad ID</th>
-          <th>Title</th>
-          <th>Advertiser</th>
-          <th>Category</th>
-          <th>Priority</th>
-          <th>Duration</th>
-          <th>Submitted</th>
-          <th>Actions</th>
+          <th><div class="fontSubTitleStyle2">Ad ID</div></th>
+          <th><div class="fontSubTitleStyle2">Title</div></th>
+          <th><div class="fontSubTitleStyle2">Advertiser</div></th>
+          <th><div class="fontSubTitleStyle2">Category</div></th>
+          <th><div class="fontSubTitleStyle2">Priority</div></th>
+          <th><div class="fontSubTitleStyle2">Duration</div></th>
+          <th><div class="fontSubTitleStyle2">Submitted</div> </th>
+          <th><div class="fontSubTitleStyle2">Actions</div></th>
         </tr>
       </thead>
       <tbody>
-        <tr>
+        <tr class="row-spacing">
           <td>AD001</td>
-          <td><strong>Coca Cola Summer Campaign</strong></td>
+          <td>Coca Cola Summer Campaign</td>
           <td>Global Advertiser Inc.</td>
           <td>Beverages</td>
           <td><span class="badge bg-danger">High</span></td>
@@ -102,9 +103,9 @@
             </div>
           </td>
         </tr>
-        <tr>
+        <tr class="row-spacing">
           <td>AD002</td>
-          <td><strong>Local Restaurant Grand Opening</strong></td>
+          <td>Local Restaurant Grand Opening</td>
           <td>Food Marketing Co.</td>
           <td>Food & Dining</td>
           <td><span class="badge bg-secondary">Medium</span></td>
@@ -118,9 +119,9 @@
             </div>
           </td>
         </tr>
-        <tr>
+        <tr class="row-spacing">
           <td>AD003</td>
-          <td><strong>Electronics Mega Sale</strong></td>
+          <td>Electronics Mega Sale</td>
           <td>Tech Ads Ltd.</td>
           <td>Electronics</td>
           <td><span class="badge bg-danger">High</span></td>
@@ -136,5 +137,6 @@
         </tr>
       </tbody>
     </table>
+  </div>
   </div>
 </div>

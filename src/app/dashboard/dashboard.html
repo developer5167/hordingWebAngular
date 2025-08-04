@@ -7,49 +7,95 @@
     </div>
   </div>
   <!-- Stats Overview -->
-  <div class="row g-3">
-    <div class="col-md-3">
-      <div class="card rounded-lg border bg-card text-card-foreground shadow-sm">
-        <div class="card-body">
-          <div class="card-heading-title col-6">Active Screens</div>
-          <h2 class="fw-bold">45</h2>
-          <small class="text-success">+2% active devices</small>
+  <div class="card p-4 position-relative">
+    <div *ngIf="loadingStates.activeScreens" class="card-loader">
+      <div class="spinner-border spinner-border-sm text-secondary"></div>
+    </div>
+    <div class="row g-3 ">
+      <div class="col-md-3  ">
+        <div class="card rounded-lg border bg-card text-card-foreground shadow-sm">
+          <div class="card-body">
+            <div class="card-heading-title col-6">Active Screens</div>
+            <h2 class="fw-bold">
+              {{dashboardCounts?.active}}
+            </h2>
+            <small class="text-success card-heading-title"
+              [ngStyle]="{ visibility: dashboardCounts?.active > 0 ? 'visible' : 'hidden' }">
+              Smooth operations! We’re currently live on {{dashboardCounts?.active}} screen{{dashboardCounts?.active > 1
+              ? 's' : ''}}
+            </small>
+
+          </div>
         </div>
       </div>
-    </div>
 
-    <div class="col-md-3">
+      <div class="col-md-3">
 
-      <div class="card rounded-lg border bg-card text-card-foreground shadow-sm">
-        <div class="card-body">
-          <div class="card-heading-title">Pending Reviews</div>
-          <h2 class="fw-bold">12</h2>
-          <small class="text-success">-2.1% ads awaiting approval</small>
+        <div class="card rounded-lg border bg-card text-card-foreground shadow-sm">
+          <div class="card-body">
+            <div class="card-heading-title">Pending Reviews</div>
+            <h2 class="fw-bold">{{dashboardCounts?.pendingReviews}}</h2>
+            <small class="text-success card-heading-title"
+              [ngStyle]="{ visibility: dashboardCounts?.pendingReviews > 0 ? 'visible' : 'hidden' }">
+              Just a quick check! {{dashboardCounts?.pendingReviews}} screen{{dashboardCounts?.pendingReviews > 1 ? 's'
+              : ''}} are pending approval.
+            </small>
+          </div>
         </div>
       </div>
-    </div>
-    <div class="col-md-3">
+      <div class="col-md-3">
 
-      <div class="card rounded-lg border bg-card text-card-foreground shadow-sm">
-        <div class="card-body">
-          <div class="card-heading-title">Active Emergency Ads</div>
-          <h2 class="fw-bold">2</h2>
-          <small class="text-success">currently broadcasting</small>
+        <div class="card rounded-lg border bg-card text-card-foreground shadow-sm">
+          <div class="card-body">
+            <div class="card-heading-title">Active Emergency Ads</div>
+            <h2 class="fw-bold">{{dashboardCounts?.emergencyAds}}</h2>
+            <small class="text-success card-heading-title"
+              [ngStyle]="{ visibility: dashboardCounts?.emergencyAds > 0 ? 'visible' : 'hidden' }">
+              Heads-up! {{dashboardCounts?.emergencyAds}} emergency campaign{{dashboardCounts?.emergencyAds == 1 ? '' :
+              's'}} running right now.
+            </small>
+          </div>
         </div>
       </div>
-    </div>
-    <div class="col-md-3">
+      <div class="col-md-3">
 
-      <div class="card rounded-lg border bg-card text-card-foreground shadow-sm">
-        <div class="card-body">
-          <div class="card-heading-title">Team Members</div>
-          <h2 class="fw-bold">8</h2>
-          <small class="text-success">across all roles</small>
+        <div class="card rounded-lg border bg-card text-card-foreground shadow-sm">
+          <div class="card-body">
+            <div class="card-heading-title">Team Members</div>
+            <h2 class="fw-bold">{{dashboardCounts?.teamMembers}}</h2>
+            <small class="text-success card-heading-title"[ngStyle]="{ visibility: dashboardCounts?.teamMembers > 0 ? 'visible' : 'hidden' }">
+              Your team of {{dashboardCounts?.teamMembers}} is keeping things smooth and efficient.
+            </small>
+          </div>
         </div>
       </div>
     </div>
   </div>
+  <!-- <div class="card p-4 mt-5 g-4">
 
+    <div class="fontHeadingStyle1">Qucik Actions</div>
+    <div class="fontSubTitleStyle1">Common tasks and shortcuts</div>
+    <div class="row mt-4 text-center">
+      <div class="card col-3 m-2 text-center quick-actions-card" style="width:310px;">
+        <div class="fontSubTitleStyle1 text-center p-4">Review Ads</div>
+      </div>
+      <div class="card col-3 m-2 quick-actions-card" style="width:310px;">
+        <div class="fontSubTitleStyle1 text-center p-4">Emergency Ads</div>
+
+      </div>
+
+      <div class="card col-3 m-2 quick-actions-card" style="width:310px;">
+        <div class="fontSubTitleStyle1 text-center p-4">Add Users</div>
+
+      </div>
+      <div class="card col-3 m-2 quick-actions-card" style="width:310px;">
+        <div class="fontSubTitleStyle1 text-center p-4">Analytics</div>
+
+      </div>
+
+    </div>
+
+  </div> -->
   <!-- Ad Submissions and Screen Status -->
   <div class="row mt-5">
     <!-- Ad Submissions -->
@@ -57,27 +103,21 @@
       <div class="card p-4">
         <div class="fontHeadingStyle1">Recent Ad Submissions</div>
         <div class="fontSubTitleStyle1">Latest ads submitted for review</div><br>
-        <div class="border-card p-2">
-          <div class="fontHeadingStyle2">Coca Cola Summer Campaign</div>
-          <div class="fontSubTitleStyle2">by Global Advertiser Inc</div>
-          <div class="fontSubTitleStyle2">2 hours ago</div>
-        </div><br>
-
-        <div class="border-card p-2">
-          <div class="fontHeadingStyle2">Local Restaurant Promotion</div>
-          <div class="fontSubTitleStyle2">by Food Marketing Co.</div>
-          <div class="fontSubTitleStyle2">4 hours ago</div>
-        </div><br>
-
-        <div class="border-card p-2">
-          <div class="fontHeadingStyle2">Fashion Week Announcement</div>
-          <div class="fontSubTitleStyle2">by Style Agency</div>
-          <div class="fontSubTitleStyle2">4 hours ago</div>
-        </div><br>
-        <div class="border-card p-2">
-          <div class="fontHeadingStyle2">Fashion Week Announcement</div>
-          <div class="fontSubTitleStyle2">by Style Agency</div>
-          <div class="fontSubTitleStyle2">4 hours ago</div>
+        <div *ngIf="loadingStates.recentSubmissions" class="card-loader">
+          <div class="spinner-border spinner-border-sm text-secondary"></div>
+        </div>
+        <div class="border-card p-2 mt-2 row" *ngFor="let recentSubmissionItem of dashboardRecentSubmissions">
+          <div class="col-10">
+            <div class="fontHeadingStyle2">{{recentSubmissionItem?.title}}</div>
+            <div class="fontSubTitleStyle2">{{recentSubmissionItem?.description}}</div>
+            <div class="fontSubTitleStyle2">{{recentSubmissionItem?.created_at | timeAgo}}</div>
+          </div>
+          <div class="col-2 mt-3">
+            <div [ngStyle]="getStatusStyle(recentSubmissionItem?.status)" class="recentSubmissionStatusStyle">
+              <i class="fa-solid" [ngClass]="getStatusIcon(recentSubmissionItem?.status)"></i>
+              {{ getStatusLabel(recentSubmissionItem?.status) }}
+            </div>
+          </div>
         </div><br>
 
         <div class="border-card p-2 text-center"><a href=""> View All Submissions</a>
@@ -91,28 +131,25 @@
       <div class="card p-4">
         <div class="fontHeadingStyle1">Screen Status</div>
         <div class="fontSubTitleStyle1">Real-time status of your screens</div><br>
-        <div class="border-card p-2">
-          <div class="fontHeadingStyle2">Main Street Mall</div>
-          <div class="fontSubTitleStyle2">DID-1234</div>
-          <div class="fontSubTitleStyle2">Uptime: 99.2%</div>
+        <div *ngIf="loadingStates.screenStatus" class="card-loader">
+          <div class="spinner-border spinner-border-sm text-secondary"></div>
+        </div>
+        <div *ngFor="let item of dashboardScreenStatus" class="border-card p-2 row">
+          <div class="col-10">
+            <div class="fontHeadingStyle2">{{item.location}}</div>
+            <div class="fontSubTitleStyle2">{{item.device_name}}</div>
+            <div class="fontSubTitleStyle2">Uptime: 99.2%</div>
+          </div>
+
+          <div class="col-2  mt-3 text-center">
+            <div class="recentSubmissionStatusStyle p-1" [ngStyle]="getScreenStatusStyle(item.status)">
+              <i class="fa-solid" [ngClass]="getScreenStatusIcon(item.status)"></i> {{item.status}}
+            </div>
+
+          </div>
+
         </div><br>
 
-        <div class="border-card p-2">
-          <div class="fontHeadingStyle2">Airport Terminal</div>
-          <div class="fontSubTitleStyle2">DID-1235</div>
-          <div class="fontSubTitleStyle2">Uptime: 98.7%</div>
-        </div><br>
-
-        <div class="border-card p-2">
-          <div class="fontHeadingStyle2">Bus Station</div>
-          <div class="fontSubTitleStyle2">DID-1236</div>
-          <div class="fontSubTitleStyle2">Uptime: 95.3%</div>
-        </div><br>
-        <div class="border-card p-2">
-          <div class="fontHeadingStyle2">City Center</div>
-          <div class="fontSubTitleStyle2">DID-1237</div>
-          <div class="fontSubTitleStyle2">Uptime: 99.8%</div>
-        </div><br>
 
         <div class="border-card p-2 text-center"><a href="">Manage All Screens</a>
         </div>
@@ -120,35 +157,4 @@
       </div>
     </div>
   </div>
-
-
-  <div class="card p-4 mt-5 g-4">
-
-    <div class="fontHeadingStyle1">Qucik Actions</div>
-    <div class="fontSubTitleStyle1">Common tasks and shortcuts</div>
-    <div class="row mt-4 text-center">
-      <div class="card col-3 m-2 text-center" style="width:310px;">
-
-        <div class="fontSubTitleStyle1 text-center p-4">Review Ads</div>
-
-      </div>
-      <div class="card col-3 m-2"  style="width:310px;">
-        <div class="fontSubTitleStyle1 text-center p-4">Emergency Ads</div>
-
-      </div>
-
-      <div class="card col-3 m-2" style="width:310px;">
-        <div class="fontSubTitleStyle1 text-center p-4">Add Users</div>
-
-      </div>
-      <div class="card col-3 m-2" style="width:310px;">
-        <div class="fontSubTitleStyle1 text-center p-4">Analytics</div>
-
-      </div>
-
-    </div>
-
-  </div>
-
-
 </div>

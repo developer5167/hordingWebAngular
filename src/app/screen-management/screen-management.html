@@ -11,118 +11,210 @@
   </div>
 
   <!-- Stat Cards -->
-  <div class="row g-3 mb-4">
-    <div class="col-md-3">
-      <div class="card rounded-lg border bg-card text-card-foreground shadow-sm">
-        <div class="card-body">
-          <div class="card-heading-title">Total Screens</div>
-          <h2 class="fw-bold">45</h2>
-          <small class="text-success">+2% active devices</small>
+  <div class="card p-4 mb-5">
+    <div *ngIf="loadingStates.counts" class="card-loader">
+      <div class="spinner-border spinner-border-sm text-secondary"></div>
+    </div>
+    <div class="row g-3">
+      <div class="col-md-3">
+        <div class="card rounded-lg border bg-card text-card-foreground">
+          <div class="card-body">
+            <div class="card-heading-title">Total Screens</div>
+            <h2 class="fw-bold">{{screenManagementCounts?.totalDevices}}</h2>
+            <!-- <small class="text-success">+2% active devices</small> -->
+          </div>
         </div>
       </div>
-    </div>
-    <div class="col-md-3">
-      <div class="card card rounded-lg border bg-card text-card-foreground shadow-sm">
-        <div class="card-body">
-          <div class="card-heading-title">Online</div>
-          <h2 class="fw-bold">42</h2>
-          <small class="text-success">+1.2% uptime</small>
+      <div class="col-md-3">
+        <div class="card card rounded-lg border bg-card text-card-foreground">
+          <div class="card-body">
+            <div class="card-heading-title">Online</div>
+            <h2 class="fw-bold">{{screenManagementCounts?.onlineDevices}}</h2>
+            <!-- <small class="text-success">Smooth operations! We’re currently live on {{screenManagementCounts?.onlineDevices}} screen{{screenManagementCounts?.onlineDevices>0?'s':''}}</small> -->
+          </div>
         </div>
       </div>
-    </div>
-    <div class="col-md-3">
-      <div class="card card rounded-lg border bg-card text-card-foreground shadow-sm">
-        <div class="card-body">
-          <div class="card-heading-title">Offline</div>
-          <h2 class="fw-bold text-danger">3</h2>
-          <small class="text-muted">needs attention</small>
+      <div class="col-md-3">
+        <div class="card card rounded-lg border bg-card text-card-foreground ">
+          <div class="card-body">
+            <div class="card-heading-title">Offline</div>
+            <h2 class="fw-bold text-danger">{{screenManagementCounts?.offlineDevices}}</h2>
+            <!-- <small class="text-muted">needs attention</small> -->
+          </div>
         </div>
       </div>
-    </div>
-    <div class="col-md-3">
-      <div class="card card rounded-lg border bg-card text-card-foreground shadow-sm">
-        <div class="card-body">
-          <div class="card-heading-title">Playing Ads</div>
-          <h2 class="fw-bold">39</h2>
-          <small class="text-muted">currently active</small>
+      <div class="col-md-3">
+        <div class="card card rounded-lg border bg-card text-card-foreground">
+          <div class="card-body">
+            <div class="card-heading-title">Playing Ads</div>
+            <h2 class="fw-bold">{{screenManagementCounts?.playingAds}}</h2>
+            <!-- <small class="text-muted">currently playing</small> -->
+          </div>
         </div>
       </div>
     </div>
   </div>
-
   <!-- Table Header -->
-  <div class="d-flex justify-content-between align-items-center mb-2">
-    <div>
-      <h5 class="fw-semibold mb-0">All Screens</h5>
-      <small class="text-muted">Manage and monitor all your digital screens</small>
+  <div class="card p-4">
+    <div class="d-flex justify-content-between align-items-center mb-2">
+      <div>
+        <h5 class="fw-semibold mb-0">All Screens</h5>
+        <small class="text-muted">Manage and monitor all your digital screens</small>
+      </div>
+      <div class="input-group" style="max-width: 250px;">
+        <span class="input-group-text bg-white border-end-0"><i class="bi bi-search"></i></span>
+        <input type="text" class="form-control border-start-0" placeholder="Search screens..." />
+      </div>
     </div>
-    <div class="input-group" style="max-width: 250px;">
-      <span class="input-group-text bg-white border-end-0"><i class="bi bi-search"></i></span>
-      <input type="text" class="form-control border-start-0" placeholder="Search screens..." />
-    </div>
-  </div>
 
-  <!-- Table -->
-  <div class="table-responsive">
-    <table class="table table-hover bg-white rounded shadow-sm">
-      <thead class="table-light">
-        <tr>
-          <th>Device ID</th>
-          <th>Location</th>
-          <th>Status</th>
-          <th>Current Ad</th>
-          <th>Uptime</th>
-          <th>Last Seen</th>
-          <th>Actions</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td>DID–1234</td>
-          <td><i class="bi bi-geo-alt-fill text-primary me-1"></i>Main Street Mall - Level 1</td>
-          <td><span class="badge bg-success">Online</span></td>
-          <td>Coca Cola Summer Campaign</td>
-          <td>99.2%</td>
-          <td>2 minutes ago</td>
-          <td><i class="bi bi-three-dots-vertical"></i></td>
-        </tr>
-        <tr>
-          <td>DID–1235</td>
-          <td><i class="bi bi-geo-alt-fill text-primary me-1"></i>Airport Terminal - Gate A12</td>
-          <td><span class="badge bg-success">Online</span></td>
-          <td>Travel Insurance Ad</td>
-          <td>98.7%</td>
-          <td>1 minute ago</td>
-          <td><i class="bi bi-three-dots-vertical"></i></td>
-        </tr>
-        <tr>
-          <td>DID–1236</td>
-          <td><i class="bi bi-geo-alt-fill text-primary me-1"></i>Bus Station - Platform 3</td>
-          <td><span class="badge bg-danger">Offline</span></td>
-          <td class="text-muted">No active ad</td>
-          <td>95.3%</td>
-          <td>2 hours ago</td>
-          <td><i class="bi bi-three-dots-vertical"></i></td>
-        </tr>
-        <tr>
-          <td>DID–1237</td>
-          <td><i class="bi bi-geo-alt-fill text-primary me-1"></i>City Center - Food Court</td>
-          <td><span class="badge bg-success">Online</span></td>
-          <td>Restaurant Promotion</td>
-          <td>99.8%</td>
-          <td>30 seconds ago</td>
-          <td><i class="bi bi-three-dots-vertical"></i></td>
-        </tr>
-        <tr>
-          <td>DID–1238</td>
-          <td><i class="bi bi-geo-alt-fill text-primary me-1"></i>Shopping Plaza - Main Entrance</td>
-          <td><span class="badge bg-success">Online</span></td>
-          <td>Fashion Week Sale</td>
-          <td>97.5%</td>
-          <td>1 minute ago</td>
-          <td><i class="bi bi-three-dots-vertical"></i></td>
-        </tr>
-      </tbody>
-    </table>
+    <!-- Table -->
+    <div class="table-responsive">
+      <table class="table table-hover bg-white">
+        <thead class="table-light">
+          <tr>
+            <th>
+              <div class="fontSubTitleStyle2">Device ID</div>
+            </th>
+            <th>
+              <div class="fontSubTitleStyle2">Location</div>
+            </th>
+            <th>
+              <div class="fontSubTitleStyle2">Status</div>
+            </th>
+            <th>
+              <div class="fontSubTitleStyle2">Actions</div>
+            </th>
+            <th>
+              <div class="fontSubTitleStyle2">More</div>
+            </th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="row-spacing" *ngFor="let item of getAllScreensData">
+            <td>
+              <div class="p-1">{{item.device_name}}</div>
+            </td>
+            <td><i class="bi bi-geo-alt-fill text-primary me-1"></i>{{item.location}}</td>
+            <td>
+              <div style="color: rgb(0, 180, 108); "> {{item.device_status |titlecase}}</div>
+            </td>
+            <td>
+              <div><a href="javascript:void(0)" style="color: rgb(0, 187, 255);"
+                  (click)="handleMainAction(item.device_status)">
+                  <i class="fa-solid" [ngClass]="getIcon(item.device_status)"></i>
+                  {{ getMainActionText(item.device_status) }}
+                </a>
+                |
+
+                <a href="javascript:void(0)" style="color: red;" *ngIf="shouldShowDisconnect(item.device_status)"
+                  (click)="disconnectDevice(item)">
+                  <i class="icon-disconnect"></i> Disconnect
+                </a>
+              </div>
+            </td>
+            <td>
+              <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#staticBackdrop"
+                (click)="bindClickedItem(item)">
+                View
+              </button>
+
+              <!-- Modal -->
+              <div class="modal fade" id="staticBackdrop" data-bs-backdrop="static" data-bs-keyboard="false"
+                tabindex="-1" aria-labelledby="staticBackdropLabel" aria-hidden="true">
+                <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable modal-xl">
+                  <div class="modal-content">
+                    <div class="modal-header">
+                      <h1 class="modal-title fs-5" id="staticBackdropLabel">{{clickedItem?.device_name}}</h1>
+                      <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"
+                        (click)="closeModel()"></button>
+                    </div>
+                    <div class="modal-body">
+                      <div class="container py-4">
+                        <h2 class="fw-bold mb-4">Device Preview</h2>
+
+                        <!-- Media Preview (Image or Video) -->
+                        <div class="rounded overflow-hidden mb-4">
+                          <img *ngIf="clickedItem?.media_type === 'image'" [src]="clickedItem?.media_url"
+                            class="w-100 object-fit-cover" style="height: 500px;" />
+                          <video *ngIf="clickedItem?.media_type !== 'image'" [src]="videoUrl" controls
+                            class="w-100 object-fit-cover" style="height: 500px;"></video>
+                        </div>
+
+                        <!-- Device Details -->
+                        <h5 class="fw-bold mb-3">Device Details</h5>
+
+                        <div class="row border-top pt-3 mb-2">
+                          <div class="col-md-6 mb-3">
+                            <label class="text-muted fw-semibold">Device ID</label>
+                            <div>{{ clickedItem?.device_id }}</div>
+                          </div>
+                          <div class="col-md-6 mb-3">
+                            <label class="text-muted fw-semibold">Title</label>
+                            <div>{{ clickedItem?.title }}</div>
+                          </div>
+
+                          <div class="col-md-6 mb-3">
+                            <label class="text-muted fw-semibold">Description</label>
+                            <div>{{ clickedItem?.description }}</div>
+                          </div>
+                          <div class="col-md-6 mb-3">
+                            <label class="text-muted fw-semibold">Status</label>
+                            <div>{{ clickedItem?.status }}</div>
+                          </div>
+
+                          <div class="col-md-6 mb-3">
+                            <label class="text-muted fw-semibold">Media Type</label>
+                            <div>{{ clickedItem?.media_type }}</div>
+                          </div>
+                          <div class="col-md-6 mb-3">
+                            <label class="text-muted fw-semibold">Start Time</label>
+                            <div>{{ clickedItem?.start_time }}</div>
+                          </div>
+
+                          <div class="col-md-6 mb-3">
+                            <label class="text-muted fw-semibold">End Time</label>
+                            <div>{{ clickedItem?.end_time }}</div>
+                          </div>
+                          <div class="col-md-6 mb-3">
+                            <label class="text-muted fw-semibold">Created At</label>
+                            <div>{{ clickedItem?.created_at }}</div>
+                          </div>
+
+                          <div class="col-md-6 mb-3">
+                            <label class="text-muted fw-semibold">Device Name</label>
+                            <div>{{ clickedItem?.device_name }}</div>
+                          </div>
+                          <div class="col-md-6 mb-3">
+                            <label class="text-muted fw-semibold">Location</label>
+                            <div>{{ clickedItem?.location }}</div>
+                          </div>
+
+                          <div class="col-md-6 mb-3">
+                            <label class="text-muted fw-semibold">Device Status</label>
+                            <div>{{ clickedItem?.device_status }}</div>
+                          </div>
+                          <div class="col-md-6 mb-3">
+                            <label class="text-muted fw-semibold">Registered At</label>
+                            <div>{{ clickedItem?.registered_at }}</div>
+                          </div>
+                        </div>
+                      </div>
+
+
+                    </div>
+                    <div class="modal-footer">
+                      <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                      <button type="button" class="btn btn-primary">Understood</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Modal -->
+
   </div>
-</div>
