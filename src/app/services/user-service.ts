@@ -21,7 +21,6 @@ export class UserService {
       'client_id': clientId==undefined?"":clientId ,
       'domain':"example.com"
     });
-    
     return headers;
   }
   loginUser(data:any): Observable<any> {
@@ -42,5 +41,10 @@ export class UserService {
   getAllScreensData():Observable<any>{
     return this.http.get(this.apiUrl+'/getAllScreensData',{headers:this.getDataWithHeaders()})
   }
-  
+  getAdReviewCounts():Observable<any>{
+    return this.http.get(this.apiUrl+'/getAdReviewCounts',{headers:this.getDataWithHeaders()})
+  }
+  getAdreviewData():Observable<any>{
+    return this.http.get(this.apiUrl+'/getAdreviewData',{headers:this.getDataWithHeaders()})
+  }
 }

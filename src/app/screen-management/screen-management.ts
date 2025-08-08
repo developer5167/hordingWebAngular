@@ -4,7 +4,7 @@ import { NgClass, NgFor, NgIf, NgStyle, TitleCasePipe } from '@angular/common';
 
 @Component({
   selector: 'app-screen-management',
-  imports: [NgIf,NgFor,NgClass,TitleCasePipe],
+  imports: [NgIf, NgFor, NgClass, TitleCasePipe],
   templateUrl: './screen-management.html',
   styleUrl: './screen-management.css',
 })
@@ -12,8 +12,10 @@ export class ScreenManagement {
   constructor(private _userService: UserService) {}
   screenManagementCounts: any;
   getAllScreensData: any;
-  clickedItem:any
-  videoUrl:any
+  clickedItem: any;
+  videoUrl: any;
+  tempList: any;
+  dummyList: any;
 
   loadingStates = {
     counts: false,
@@ -42,8 +44,8 @@ export class ScreenManagement {
     this._userService.getAllScreensData().subscribe({
       next: (res) => {
         this.getAllScreensData = res;
+        this.dummyList = res
         console.log(this.getAllScreensData);
-        
       },
       error: () => {
         this.loadingStates.screensData = false;
@@ -53,7 +55,7 @@ export class ScreenManagement {
       },
     });
   }
-   getScreenStatusStyle(status: string): any {
+  getScreenStatusStyle(status: string): any {
     // active, paused, offline
     switch (status) {
       case 'paused':
@@ -118,12 +120,22 @@ export class ScreenManagement {
     // Perform disconnect logic here
   }
   closeModel(): void {
-    this.clickedItem = {}
+    this.clickedItem = {};
     // Perform disconnect logic here
   }
- bindClickedItem(item:any):void{debugger
-  this.clickedItem = item
-  this.videoUrl = 'https://cdn.pixabay.com/video/2025/07/22/292827_large.mp4'
+  bindClickedItem(item: any): void {
+    debugger;
+    this.clickedItem = item;
+    this.videoUrl = 'https://cdn.pixabay.com/video/2025/07/22/292827_large.mp4';
+  }
 
- }
+  filterDevices(event: any): void {
+    console.log(event.target.value);
+    this.tempList = this.getAllScreensData.filter((item: any) =>
+        item.device_name
+          .toUpperCase()
+          .includes(event.target.value.toUpperCase())
+      );
+    this.dummyList = this.tempList;
+  }
 }

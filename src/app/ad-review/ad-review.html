@@ -16,7 +16,7 @@
       <div class="card rounded-lg border bg-card text-card-foreground shadow-sm">
         <div class="card-body py-3 px-4">
           <div class="card-heading-title">Pending Review</div>
-          <h3 class="fw-bold mb-0">12</h3>
+          <h3 class="fw-bold mb-0">{{adReviewCounts?.totalPending}}</h3>
           <small class="text-danger">-3% awaiting approval</small>
         </div>
       </div>
@@ -25,7 +25,7 @@
       <div class="card rounded-lg border bg-card text-card-foreground shadow-sm">
         <div class="card-body py-3 px-4">
           <div class="card-heading-title">Approved Today</div>
-          <h3 class="fw-bold mb-0">8</h3>
+          <h3 class="fw-bold mb-0"> {{getApprovedCount()}}</h3>
           <small class="text-success">+15% ready to broadcast</small>
         </div>
       </div>
@@ -34,7 +34,7 @@
       <div class="card rounded-lg border bg-card text-card-foreground shadow-sm">
         <div class="card-body py-3 px-4">
           <div class="card-heading-title">Rejected</div>
-          <h3 class="fw-bold mb-0">2</h3>
+          <h3 class="fw-bold mb-0">{{adReviewCounts?.rejected}}</h3>
           <small class="text-muted">this week</small>
         </div>
       </div>
@@ -43,100 +43,212 @@
       <div class="card rounded-lg border bg-card text-card-foreground shadow-sm">
         <div class="card-body py-3 px-4">
           <div class="card-heading-title">Total Reviewed</div>
-          <h3 class="fw-bold mb-0">156</h3>
+          <h3 class="fw-bold mb-0">{{adReviewCounts?.totalReviewed}}</h3>
           <small class="text-muted">this month</small>
         </div>
       </div>
     </div>
-    
+
   </div>
 
   <!-- Tab Menu -->
-  <ul class="nav nav-pills mb-3 px-1">
-    <li class="nav-item"><a class="nav-link active" href="#">Pending Review</a></li>
-    <li class="nav-item"><a class="nav-link text-muted" href="#">Approved</a></li>
-    <li class="nav-item"><a class="nav-link text-muted" href="#">Rejected</a></li>
-  </ul>
-    <div class="card p-4">
 
-  <!-- Table Header -->
-  <div class="d-flex justify-content-between align-items-center mb-2 px-1">
-    <div>
-      <h4 class="fw-semibold mb-0">Pending Advertisements</h4>
-      <small class="text-muted">Ads waiting for your review and approval</small>
-    </div>
-    <div class="input-group" style="max-width: 250px;">
-      <span class="input-group-text bg-white border-end-0"><i class="bi bi-search"></i></span>
-      <input type="text" class="form-control border-start-0" placeholder="Search ads..." />
-    </div>
-  </div>
+  <div class="card p-4">
 
-  <!-- Table -->
-  <div class="table-responsive px-1">
-    <table class="table table-hover bg-white rounded">
-      <thead class="table-light">
-        <tr>
-          <th><div class="fontSubTitleStyle2">Ad ID</div></th>
-          <th><div class="fontSubTitleStyle2">Title</div></th>
-          <th><div class="fontSubTitleStyle2">Advertiser</div></th>
-          <th><div class="fontSubTitleStyle2">Category</div></th>
-          <th><div class="fontSubTitleStyle2">Priority</div></th>
-          <th><div class="fontSubTitleStyle2">Duration</div></th>
-          <th><div class="fontSubTitleStyle2">Submitted</div> </th>
-          <th><div class="fontSubTitleStyle2">Actions</div></th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr class="row-spacing">
-          <td>AD001</td>
-          <td>Coca Cola Summer Campaign</td>
-          <td>Global Advertiser Inc.</td>
-          <td>Beverages</td>
-          <td><span class="badge bg-danger">High</span></td>
-          <td>30s</td>
-          <td><i class="bi bi-calendar-event me-1"></i>2024-01-15</td>
-          <td>
-            <div class="d-flex gap-2">
-              <button class="btn btn-outline-secondary btn-sm"><i class="bi bi-eye me-1"></i>Preview</button>
-              <button class="btn btn-success btn-sm"><i class="bi bi-check-circle me-1"></i>Approve</button>
-              <button class="btn btn-danger btn-sm"><i class="bi bi-x-circle me-1"></i>Reject</button>
-            </div>
-          </td>
-        </tr>
-        <tr class="row-spacing">
-          <td>AD002</td>
-          <td>Local Restaurant Grand Opening</td>
-          <td>Food Marketing Co.</td>
-          <td>Food & Dining</td>
-          <td><span class="badge bg-secondary">Medium</span></td>
-          <td>20s</td>
-          <td><i class="bi bi-calendar-event me-1"></i>2024-01-15</td>
-          <td>
-            <div class="d-flex gap-2">
-              <button class="btn btn-outline-secondary btn-sm"><i class="bi bi-eye me-1"></i>Preview</button>
-              <button class="btn btn-success btn-sm"><i class="bi bi-check-circle me-1"></i>Approve</button>
-              <button class="btn btn-danger btn-sm"><i class="bi bi-x-circle me-1"></i>Reject</button>
-            </div>
-          </td>
-        </tr>
-        <tr class="row-spacing">
-          <td>AD003</td>
-          <td>Electronics Mega Sale</td>
-          <td>Tech Ads Ltd.</td>
-          <td>Electronics</td>
-          <td><span class="badge bg-danger">High</span></td>
-          <td>25s</td>
-          <td><i class="bi bi-calendar-event me-1"></i>2024-01-14</td>
-          <td>
-            <div class="d-flex gap-2">
-              <button class="btn btn-outline-secondary btn-sm"><i class="bi bi-eye me-1"></i>Preview</button>
-              <button class="btn btn-success btn-sm"><i class="bi bi-check-circle me-1"></i>Approve</button>
-              <button class="btn btn-danger btn-sm"><i class="bi bi-x-circle me-1"></i>Reject</button>
-            </div>
-          </td>
-        </tr>
-      </tbody>
-    </table>
-  </div>
+    <!-- Table Header -->
+    <ul class="nav nav-tabs">
+      <li class="nav-item" *ngFor="let tab of tabs">
+        <a class="nav-link" [class.active]="tab.id === activeTab" [class.disabled]="tab.disabled"
+          (click)="selectTab(tab.id)">
+          {{ tab.label }}
+        </a>
+      </li>
+    </ul>
+
+    <div class="tab-content mt-3">
+      <div *ngIf="activeTab === 'PendingReviews'" class="tab-pane active">
+        <div class="d-flex justify-content-between align-items-center mb-2 px-1">
+          <div>
+            <h4 class="fw-semibold mb-0">Pending Advertisements</h4>
+            <small class="text-muted">Ads waiting for your review and approval</small>
+          </div>
+          <div class="input-group" style="max-width: 250px;">
+            <span class="input-group-text bg-white border-end-0"><i class="bi bi-search"></i></span>
+            <input type="text" (keyup)="filterPendingAds($event)" class="form-control border-start-0" placeholder="Search ads..." />
+          </div>
+        </div>
+
+
+        <div class="table-responsive px-1">
+          <table class="table table-hover bg-white rounded">
+            <thead class="table-light">
+              <tr>
+              
+                <th>
+                  <div class="fontSubTitleStyle2">Title</div>
+                </th>
+                <th>
+                  <div class="fontSubTitleStyle2">Description</div>
+                </th>
+                <th>
+                  <div class="fontSubTitleStyle2">Media Type</div>
+                </th>
+              
+                <th>
+                  <div class="fontSubTitleStyle2">Status</div>
+                </th>
+            
+                <th>
+                  <div class="fontSubTitleStyle2">Submitted</div>
+                </th>
+                <th>
+                  <div class="fontSubTitleStyle2">Actions</div>
+                </th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="row-spacing" *ngFor="let item of dummyListForPendingAds">
+                <td>{{item?.title}}</td>
+                <td>{{item?.description}}</td>
+                <td>{{item?.media_type}}</td>
+                <td>{{item?.status}}</td>
+                <td><i class="bi bi-calendar-event me-1"></i>{{item?.created_at}}</td>
+                <td>
+                  <div class="d-flex gap-2">
+                    <!-- <button class="btn btn-outline-secondary btn-sm"><i class="bi bi-eye me-1"></i>Preview</button> -->
+                    <button class="btn btn-success btn-sm"><i class="bi bi-check-circle me-1"></i>Approve</button>
+                    <button class="btn btn-danger btn-sm"><i class="bi bi-x-circle me-1"></i>Reject</button>
+                  </div>
+                </td>
+              </tr>
+          
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div *ngIf="activeTab === 'Approved'" class="tab-pane active">
+        <div class="d-flex justify-content-between align-items-center mb-2 px-1">
+          <div>
+            <h4 class="fw-semibold mb-0">Approved Advertisements</h4>
+            <small class="text-muted">Ads which already have been approved</small>
+          </div>
+          <div class="input-group" style="max-width: 250px;">
+            <span class="input-group-text bg-white border-end-0"><i class="bi bi-search"></i></span>
+            <input type="text" (keyup)="filterApprovedAds($event)" class="form-control border-start-0" placeholder="Search ads..." />
+          </div>
+        </div>
+
+
+         <div class="table-responsive px-1">
+          <table class="table table-hover bg-white rounded">
+            <thead class="table-light">
+              <tr>
+              
+                <th>
+                  <div class="fontSubTitleStyle2">Title</div>
+                </th>
+                <th>
+                  <div class="fontSubTitleStyle2">Description</div>
+                </th>
+                <th>
+                  <div class="fontSubTitleStyle2">Media Type</div>
+                </th>
+              
+                <th>
+                  <div class="fontSubTitleStyle2">Status</div>
+                </th>
+            
+                <th>
+                  <div class="fontSubTitleStyle2">Submitted</div>
+                </th>
+                <!-- <th>
+                  <div class="fontSubTitleStyle2">Actions</div>
+                </th> -->
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="row-spacing" *ngFor="let item of dummyListForApprovedAds">
+                <td>{{item?.title}}</td>
+                <td>{{item?.description}}</td>
+                <td>{{item?.media_type}}</td>
+                <td>{{item?.status}}</td>
+                <td><i class="bi bi-calendar-event me-1"></i>{{item?.created_at|  date: "d MMMM y 'at' h:mma"}}</td>
+                <!-- <td>
+                  <div class="d-flex gap-2">
+                    <button class="btn btn-outline-secondary btn-sm"><i class="bi bi-eye me-1"></i>Preview</button>
+                    <button class="btn btn-success btn-sm"><i class="bi bi-check-circle me-1"></i>Approve</button>
+                    <button class="btn btn-danger btn-sm"><i class="bi bi-x-circle me-1"></i>Reject</button>
+                  </div>
+                </td> -->
+              </tr>
+          
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div *ngIf="activeTab === 'Rejected'" class="tab-pane active">
+        <div class="d-flex justify-content-between align-items-center mb-2 px-1">
+          <div>
+            <h4 class="fw-semibold mb-0">Rejected Advertisements</h4>
+            <small class="text-muted">Ads have been rejected due to policy issues</small>
+          </div>
+          <div class="input-group" style="max-width: 250px;">
+            <span class="input-group-text bg-white border-end-0"><i class="bi bi-search"></i></span>
+            <input type="text" (keyup)="filterRejectedAds($event)" class="form-control border-start-0" placeholder="Search ads..." />
+          </div>
+        </div>
+
+
+        <div class="table-responsive px-1">
+          <table class="table table-hover bg-white rounded">
+            <thead class="table-light">
+              <tr>
+              
+                <th>
+                  <div class="fontSubTitleStyle2">Title</div>
+                </th>
+                <th>
+                  <div class="fontSubTitleStyle2">Description</div>
+                </th>
+                <th>
+                  <div class="fontSubTitleStyle2">Media Type</div>
+                </th>
+              
+                <th>
+                  <div class="fontSubTitleStyle2">Status</div>
+                </th>
+            
+                <th>
+                  <div class="fontSubTitleStyle2">Submitted</div>
+                </th>
+                <!-- <th>
+                  <div class="fontSubTitleStyle2">Actions</div>
+                </th> -->
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="row-spacing" *ngFor="let item of dummyListForRejectedAds">
+                <td>{{item?.title}}</td>
+                <td>{{item?.description}}</td>
+                <td>{{item?.media_type}}</td>
+                <td>{{item?.status}}</td>
+                <td><i class="bi bi-calendar-event me-1"></i>{{item?.created_at}}</td>
+                <!-- <td>
+                  <div class="d-flex gap-2">
+                    <button class="btn btn-outline-secondary btn-sm"><i class="bi bi-eye me-1"></i>Preview</button>
+                    <button class="btn btn-success btn-sm"><i class="bi bi-check-circle me-1"></i>Approve</button>
+                    <button class="btn btn-danger btn-sm"><i class="bi bi-x-circle me-1"></i>Reject</button>
+                  </div>
+                </td> -->
+              </tr>
+          
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+    </div>
+    <!--   
+   -->
   </div>
 </div>
