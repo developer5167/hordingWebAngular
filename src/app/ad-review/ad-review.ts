@@ -17,6 +17,7 @@ export class AdReview {
   loadingStates = {
     counts: false,
     adReviewData: false,
+    approveAdStatus: false,
   };
   activeTab = 'PendingReviews';
 
@@ -67,46 +68,70 @@ export class AdReview {
       },
       error: () => {
         this.loadingStates.counts = false;
-      },  
+      },
       complete: () => {
         this.loadingStates.counts = false;
       },
     });
   }
   getApprovedCount() {
-    
-    if (this.adReviewCounts != undefined&&this.adReviewCounts.approvedToday.length>0) {
+    if (
+      this.adReviewCounts != undefined &&
+      this.adReviewCounts.approvedToday.length > 0
+    ) {
       console.log(this.adReviewCounts);
       return this.adReviewCounts.approvedToday.filter(
         (item: any) => item.status == 'approved'
       )[0].count;
-      
     } else {
       return '0';
     }
   }
-   filterPendingAds(event: any): void {debugger
+  filterPendingAds(event: any): void {
+    debugger;
     console.log(event.target.value);
-    this.dummyListForPendingAds = this.adReviewData.pendingAds.filter((item: any) =>
-        item.title
-          .toUpperCase()
-          .includes(event.target.value.toUpperCase())
-      );
+    this.dummyListForPendingAds = this.adReviewData.pendingAds.filter(
+      (item: any) =>
+        item.title.toUpperCase().includes(event.target.value.toUpperCase())
+    );
   }
-   filterApprovedAds(event: any): void {debugger
+  filterApprovedAds(event: any): void {
+    debugger;
     console.log(event.target.value);
-    this.dummyListForApprovedAds = this.adReviewData.approvedAds.filter((item: any) =>
-        item.title
-          .toUpperCase()
-          .includes(event.target.value.toUpperCase())
-      );
+    this.dummyListForApprovedAds = this.adReviewData.approvedAds.filter(
+      (item: any) =>
+        item.title.toUpperCase().includes(event.target.value.toUpperCase())
+    );
   }
-  filterRejectedAds(event: any): void {debugger
+  filterRejectedAds(event: any): void {
+    debugger;
     console.log(event.target.value);
-    this.dummyListForRejectedAds = this.adReviewData.rejected.filter((item: any) =>
-        item.title
-          .toUpperCase()
-          .includes(event.target.value.toUpperCase())
-      );
+    this.dummyListForRejectedAds = this.adReviewData.rejected.filter(
+      (item: any) =>
+        item.title.toUpperCase().includes(event.target.value.toUpperCase())
+    );
   }
+  confirmDialog(ad_id:any,status:any) {debugger
+    const isConfirmed = window.confirm(`Do you want to ${status=='rejected'?'reject':'approve'}?`);
+    if (isConfirmed) {
+      this.loadingStates.approveAdStatus=true
+      console.log('confirmed');
+      this._userService.postAdStatus(ad_id,status).subscribe({
+        next: (res) => {
+          this.adReviewCounts = res;
+          this.getAdreViewData()
+          console.log(res);
+        },
+        error: () => {
+          this.loadingStates.approveAdStatus=false
+        },
+        complete: () => {
+          this.loadingStates.approveAdStatus=false
+        },
+      });
+    } else {
+      console.log('not Confirmed');
+    }
+  }
+
 }

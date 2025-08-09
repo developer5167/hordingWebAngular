@@ -213,3 +213,43 @@
 2025-08-01 15:26:45.671 IST [37774] STATEMENT:  select name,subscription_status from clients where client_id ='7a8ebf2f-f5cc-46fd-aac4-2940ada82812 
 2025-08-01 15:27:08.837 IST [37947] ERROR:  column "client_id" does not exist at character 52
 2025-08-01 15:27:08.837 IST [37947] STATEMENT:  select name,subscription_status from clients where client_id ='7a8ebf2f-f5cc-46fd-aac4-2940ada82812' 
+2025-08-09 10:32:56.142 IST [2441] LOG:  starting PostgreSQL 14.15 (Homebrew) on x86_64-apple-darwin23.6.0, compiled by Apple clang version 16.0.0 (clang-1600.0.26.4), 64-bit
+2025-08-09 10:32:56.158 IST [2441] LOG:  listening on IPv6 address "::1", port 5432
+2025-08-09 10:32:56.158 IST [2441] LOG:  listening on IPv4 address "127.0.0.1", port 5432
+2025-08-09 10:32:56.159 IST [2441] LOG:  listening on Unix socket "/tmp/.s.PGSQL.5432"
+2025-08-09 10:32:56.189 IST [2442] LOG:  database system was interrupted; last known up at 2025-08-09 00:36:30 IST
+2025-08-09 10:32:56.469 IST [2442] LOG:  database system was not properly shut down; automatic recovery in progress
+2025-08-09 10:32:56.475 IST [2442] LOG:  redo starts at 0/3A4D148
+2025-08-09 10:32:56.475 IST [2442] LOG:  invalid record length at 0/3A4D230: wanted 24, got 0
+2025-08-09 10:32:56.475 IST [2442] LOG:  redo done at 0/3A4D1F8 system usage: CPU: user: 0.00 s, system: 0.00 s, elapsed: 0.00 s
+2025-08-09 10:32:56.492 IST [2441] LOG:  database system is ready to accept connections
+2025-08-09 10:33:04.240 IST [2441] LOG:  received fast shutdown request
+2025-08-09 10:33:04.240 IST [2441] LOG:  aborting any active transactions
+2025-08-09 10:33:04.242 IST [2441] LOG:  background worker "logical replication launcher" (PID 2449) exited with exit code 1
+2025-08-09 10:33:04.242 IST [2444] LOG:  shutting down
+2025-08-09 10:33:04.250 IST [2441] LOG:  database system is shut down
+2025-08-09 10:33:07.590 IST [2568] LOG:  starting PostgreSQL 14.15 (Homebrew) on x86_64-apple-darwin23.6.0, compiled by Apple clang version 16.0.0 (clang-1600.0.26.4), 64-bit
+2025-08-09 10:33:07.592 IST [2568] LOG:  listening on IPv6 address "::1", port 5432
+2025-08-09 10:33:07.592 IST [2568] LOG:  listening on IPv4 address "127.0.0.1", port 5432
+2025-08-09 10:33:07.593 IST [2568] LOG:  listening on Unix socket "/tmp/.s.PGSQL.5432"
+2025-08-09 10:33:07.597 IST [2569] LOG:  database system was shut down at 2025-08-09 10:33:04 IST
+2025-08-09 10:33:07.601 IST [2568] LOG:  database system is ready to accept connections
+2025-08-09 20:19:32.075 IST [9807] ERROR:  column a.content does not exist at character 240
+2025-08-09 20:19:32.075 IST [9807] STATEMENT:  SELECT 
+	    d.id AS device_id,
+	    d.device_name,
+	    d.location,
+	    d.status AS device_status,
+	    d.registered_at,
+	    json_agg(
+	        json_build_object(
+	            'ad_id', a.id,
+	            'title', a.title,
+	            'content', a.content,
+	            'created_at', a.created_at
+	        )
+	    ) AS ads
+	FROM devices d
+	LEFT JOIN ads a ON a.device_id = d.id AND a.client_id = d.client_id
+	WHERE d.client_id = '7a8ebf2f-f5cc-46fd-aac4-2940ada82812'
+	GROUP BY d.id, d.device_name, d.location, d.status, d.registered_at;

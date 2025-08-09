@@ -100,7 +100,7 @@
             </td>
             <td>
               <div><a href="javascript:void(0)" style="color: rgb(0, 187, 255);"
-                  (click)="handleMainAction(item.device_status)">
+                  (click)="handleMainAction(item.device_status,getMainActionText(item.device_status))">
                   <i class="fa-solid" [ngClass]="getIcon(item.device_status)"></i>
                   {{ getMainActionText(item.device_status) }}
                 </a>

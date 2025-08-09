@@ -110,7 +110,17 @@ export class ScreenManagement {
   }
 
   // Handle main action click (optional)
-  handleMainAction(status: string): void {
+  handleMainAction(status: string,label:String): void {
+    
+  console.log(label);
+  
+  if(label=='paused'){
+
+  }
+  if(label=='active'){
+
+  }
+
     console.log('Main action for status:', status);
     // Perform pause/resume/connect logic here
   }
