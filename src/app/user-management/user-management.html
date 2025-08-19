@@ -6,8 +6,9 @@
             <h3 class="fw-bold mb-1">User Management</h3>
             <small class="text-muted">Monitor and manage your digital screens across all locations</small>
         </div>
-        <button class="btn btn-primary">
-            <i class="bi bi-plus-lg me-1"></i> Add New User
+        <button pButton size="small" (click)="showDialog()">
+            <i class="pi pi-plus"></i>
+            <span pButtonLabel>Add New User</span>
         </button>
     </div>
 
@@ -389,4 +390,55 @@
             </div>
         </div>
     </div>
+</div>
+
+<div class="card grid grid-cols-1 md:grid-cols-2 gap-4">
+    <from [formGroup]="addUserForm">
+    <p-dialog header="User Details" [(visible)]="visible" [style]="{ width: '50rem' }">
+        <span class="p-text-secondary block">Add user information.</span>
+        <p-inputgroup class="mt-2">
+            <p-inputgroup-addon>
+                <i class="pi pi-user"></i>
+            </p-inputgroup-addon>
+            <input pInputText placeholder="Name" formControlName="name"/>
+        </p-inputgroup>
+
+        <p-inputgroup class="mt-2">
+            <p-inputgroup-addon>
+                <i class="pi pi-envelope"></i>
+            </p-inputgroup-addon>
+            <input pInputText type="email" placeholder="Email" formControlName="email"/>
+        </p-inputgroup>
+
+        <p-inputgroup class="mt-2">
+            <p-inputgroup-addon> <i class="pi pi-lock"></i></p-inputgroup-addon>
+            <input pInputText type="password" placeholder="Password" formControlName="password"/>
+        </p-inputgroup>
+
+        <p-inputgroup class="mt-2">
+            <p-inputgroup-addon> <i class="pi pi-lock"></i></p-inputgroup-addon>
+            <input pInputText type="password" placeholder="ConfirmPassword" formControlName="confirmPassword"/>
+        </p-inputgroup>
+        <p-inputgroup class="mt-2">
+            <p-inputgroup-addon> <i class="pi pi-mobile"></i></p-inputgroup-addon>
+            <input pInputText type="number" placeholder="Mobile Number" formControlName="mobileNumber"/>
+        </p-inputgroup>
+        <p-inputgroup class="mt-2">
+            <p-inputgroup-addon>
+                <i class="pi pi-map"></i>
+            </p-inputgroup-addon>
+            <p-select [options]="roles" optionLabel="name" optionValue="value" placeholder="Role" formControlName="role" />
+        </p-inputgroup>
+        <div class="mt-5 row " style="text-align: end;">
+            <div class="mr-2 col-10">
+                <p-button class="mr-2" label="Cancel" severity="secondary" (click)="closeDailoge()"
+                    [style]="{ width: '5rem'}" />
+            </div>
+            <div class="mr-2 col-2">
+                <p-button label="Save" (click)="save()" [style]="{ width: '5rem', }" />
+            </div>
+        </div>
+
+    </p-dialog>
+</from>
 </div>

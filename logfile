@@ -253,3 +253,91 @@
 	LEFT JOIN ads a ON a.device_id = d.id AND a.client_id = d.client_id
 	WHERE d.client_id = '7a8ebf2f-f5cc-46fd-aac4-2940ada82812'
 	GROUP BY d.id, d.device_name, d.location, d.status, d.registered_at;
+2025-08-09 23:29:59.193 IST [11946] ERROR:  invalid input syntax for type uuid: "undefined" at character 58
+2025-08-09 23:29:59.193 IST [11946] STATEMENT:  update devices set status ='undefined' where client_id = 'undefined' and id ='undefined' RETURNING *
+2025-08-09 23:30:43.696 IST [12747] ERROR:  invalid input syntax for type uuid: "undefined" at character 54
+2025-08-09 23:30:43.696 IST [12747] STATEMENT:  update devices set status ='Pause' where client_id = 'undefined' and id ='29759595-e68c-463c-ac92-4d0adcf5d227' RETURNING *
+2025-08-09 23:31:16.491 IST [12856] ERROR:  invalid input syntax for type uuid: "undefined" at character 54
+2025-08-09 23:31:16.491 IST [12856] STATEMENT:  update devices set status ='Pause' where client_id = 'undefined' and id ='29759595-e68c-463c-ac92-4d0adcf5d227' RETURNING *
+2025-08-10 00:12:18.870 IST [15013] ERROR:  invalid input syntax for type uuid: "undefined" at character 483
+2025-08-10 00:12:18.870 IST [15013] STATEMENT:  
+	SELECT 
+	    d.id AS device_id,
+	    d.device_name,
+	    d.location,
+	    d.status AS device_status,
+	    d.registered_at,
+	    json_agg(
+	        json_build_object(
+	            'ad_id', a.id,
+	            'title', a.title,
+	            'content', a.description,
+	            'created_at', a.created_at
+	        )
+	    ) AS ads
+	FROM devices d
+	LEFT JOIN ads a 
+	    ON a.device_id = d.id 
+	    AND a.client_id = d.client_id
+	WHERE d.client_id = '7a8ebf2f-f5cc-46fd-aac4-2940ada82812'
+	  AND d.id = 'undefined'
+	GROUP BY d.id, d.device_name, d.location, d.status, d.registered_at;
+	
+2025-08-10 21:21:24.608 IST [22615] ERROR:  syntax error at or near "a" at character 472
+2025-08-10 21:21:24.608 IST [22615] STATEMENT:  SELECT 
+	    d.id AS device_id,
+	    d.device_name,
+	    d.location,
+	    d.status AS device_status,
+	    d.registered_at,
+	    json_agg(
+	        json_build_object(
+	            'ad_id', a.id,
+	            'title', a.title,
+	            'content', a.description,
+	            'created_at', a.created_at,
+	            'started_at',a.start_time ,
+	            'end_time',a.end_time,
+	            'media_type',a.media_type,
+	            'media_url',a.media_url,
+	             'description'a.description
+	        )
+	    ) AS ads
+	FROM devices d
+	LEFT JOIN ads a ON a.device_id = d.id AND a.client_id = d.client_id
+	WHERE d.client_id = '7a8ebf2f-f5cc-46fd-aac4-2940ada82812'
+	GROUP BY d.id, d.device_name, d.location, d.status, d.registered_at;
+2025-08-10 21:21:44.161 IST [22962] ERROR:  syntax error at or near "a" at character 471
+2025-08-10 21:21:44.161 IST [22962] STATEMENT:  SELECT 
+	    d.id AS device_id,
+	    d.device_name,
+	    d.location,
+	    d.status AS device_status,
+	    d.registered_at,
+	    json_agg(
+	        json_build_object(
+	            'ad_id', a.id,
+	            'title', a.title,
+	            'content', a.description,
+	            'created_at', a.created_at,
+	            'started_at',a.start_time ,
+	            'end_time',a.end_time,
+	            'media_type',a.media_type,
+	            'media_url',a.media_url,
+	            'description'a.description
+	        )
+	    ) AS ads
+	FROM devices d
+	LEFT JOIN ads a ON a.device_id = d.id AND a.client_id = d.client_id
+	WHERE d.client_id = '7a8ebf2f-f5cc-46fd-aac4-2940ada82812'
+	GROUP BY d.id, d.device_name, d.location, d.status, d.registered_at;
+2025-08-11 11:39:08.657 IST [8980] ERROR:  relation "emergency" does not exist at character 15
+2025-08-11 11:39:08.657 IST [8980] STATEMENT:  select * from emergency
+	
+2025-08-11 15:34:36.712 IST [8980] ERROR:  syntax error at or near "devices" at character 7
+2025-08-11 15:34:36.712 IST [8980] STATEMENT:  alter devices add column emergency_mode boolean default false
+	
+2025-08-12 20:02:48.863 IST [2568] LOG:  received smart shutdown request
+2025-08-12 20:02:48.866 IST [2568] LOG:  background worker "logical replication launcher" (PID 2575) exited with exit code 1
+2025-08-12 20:02:48.866 IST [2570] LOG:  shutting down
+2025-08-12 20:02:48.884 IST [2568] LOG:  database system is shut down

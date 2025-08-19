@@ -120,7 +120,7 @@
           </div>
         </div><br>
 
-        <div class="border-card p-2 text-center"><a href=""> View All Submissions</a>
+        <div class="border-card p-2 text-center"><a style="cursor: pointer;" routerLink="dashboard/viewAllAds"> View All Submissions</a>
         </div>
 
       </div>
@@ -134,7 +134,7 @@
         <div *ngIf="loadingStates.screenStatus" class="card-loader">
           <div class="spinner-border spinner-border-sm text-secondary"></div>
         </div>
-        <div *ngFor="let item of dashboardScreenStatus" class="border-card p-2 row">
+        <div *ngFor="let item of dashboardScreenStatus" class="border-card p-2 row mt-2">
           <div class="col-10">
             <div class="fontHeadingStyle2">{{item.location}}</div>
             <div class="fontSubTitleStyle2">{{item.device_name}}</div>

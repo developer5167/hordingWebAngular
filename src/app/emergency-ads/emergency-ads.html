@@ -5,111 +5,85 @@
       <h3 class="fw-bold mb-1">Emergency Advertisements</h3>
       <small class="text-muted">Create and manage emergency broadcasts for immediate deployment</small>
     </div>
-    <button class="btn btn-primary"><i class="bi bi-plus-circle me-1"></i> Create Emergency Ad</button>
+    <button class="btn btn-primary btn-sm"><i class="bi bi-plus-circle me-1"></i> Create Emergency Ad</button>
   </div>
-
-  <!-- Stat Cards -->
-  <div class="row g-3 mb-4">
-    <div class="col-md-3">
-      <div class="card rounded-lg border bg-card text-card-foreground shadow-sm">
-        <div class="card-body py-3 px-4">
-          <div class="card-heading-title">Active Broadcasts</div>
-          <h3 class="fw-bold mb-0">2</h3>
-          <small class="text-muted">currently running</small>
-        </div>
-      </div>
-    </div>
-    <div class="col-md-3">
-      <div class="card rounded-lg border bg-card text-card-foreground shadow-sm">
-        <div class="card-body py-3 px-4">
-          <div class="card-heading-title">Screens Reached</div>
-          <h3 class="fw-bold mb-0">35</h3>
-          <small class="text-success">+100% of 42 online screens</small>
-        </div>
-      </div>
-    </div>
-    <div class="col-md-3">
-      <div class="card rounded-lg border bg-card text-card-foreground shadow-sm">
-        <div class="card-body py-3 px-4">
-          <div class="card-heading-title">Average Response</div>
-          <h3 class="fw-bold mb-0">45s</h3>
-          <small class="text-muted">deployment time</small>
-        </div>
-      </div>
-    </div>
-    <div class="col-md-3">
-      <div class="card rounded-lg border bg-card text-card-foreground shadow-sm">
-        <div class="card-body py-3 px-4">
-          <div class="card-heading-title">Success Rate</div>
-          <h3 class="fw-bold mb-0">98.2%</h3>
-          <small class="text-muted">delivery success</small>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- Tabs -->
-  <ul class="nav nav-pills mb-3 px-1">
-    <li class="nav-item"><a class="nav-link active" href="#">Active Broadcasts</a></li>
-    <li class="nav-item"><a class="nav-link text-muted" href="#">Create Emergency Ad</a></li>
-    <li class="nav-item"><a class="nav-link text-muted" href="#">History</a></li>
-  </ul>
 
   <!-- Table Header -->
 
   <div class="card p-4">
     <div class="px-1 mb-2">
-      <h4 class="fw-semibold mb-0"><i class="bi bi-broadcast-pin me-1"></i> Active Emergency Broadcasts</h4>
+      <h4 class="fw-semibold mb-0"><i class="bi bi-broadcast-pin me-1"></i> Emergency Broadcasts</h4>
       <small class="text-muted">Currently running emergency advertisements</small>
     </div>
+    <div class="position-relative">
+      <div class="input-group">
+        <input type="text" class="form-control" placeholder="Search Device name" [(ngModel)]="query"
+          (input)="filterSuggestions()" (keydown)="onKeyDown($event)" (focus)="openSuggestions()">
 
+        <button class="btn btn-outline-secondary" type="button" (click)="toggleSuggestions()">
+          <i class="bi bi-chevron-down"></i>
+        </button>
+      </div>
+
+
+      <!-- Suggestions Dropdown -->
+      <div class="list-group autocomplete-dropdown" *ngIf="showSuggestions">
+        <button type="button" *ngFor="let suggestion of filtered; let i = index"
+          class="list-group-item list-group-item-action" [class.active]="i === activeIndex" (click)="pickSuggestion(i)">
+          <div class="fw-bold">{{ suggestion.device_name }}</div>
+
+          <!-- Location and Status as subheading -->
+          <small>{{ suggestion.location }} • {{ suggestion.status }}</small >
+        </button>
+      </div>
+    </div>
+
+    <br>
     <!-- Table -->
     <div class="table-responsive px-1">
       <table class="table table-hover bg-white rounded">
         <thead class="table-light">
           <tr>
-            <th><div class="fontSubTitleStyle2">ID</div></th>
-            <th><div class="fontSubTitleStyle2">Title</div></th>
-            <th><div class="fontSubTitleStyle2">Priority</div></th>
-            <th><div class="fontSubTitleStyle2">Start Time</div></th>
-            <th><div class="fontSubTitleStyle2">Screens Active</div></th>
-            <th><div class="fontSubTitleStyle2">Created By</div></th>
-            <th><div class="fontSubTitleStyle2">Actions</div></th>
+            <th>
+              <div class="fontSubTitleStyle2">Title</div>
+            </th>
+            <th>
+              <div class="fontSubTitleStyle2">Description</div>
+            </th>
+            <th>
+              <div class="fontSubTitleStyle2">Type</div>
+            </th>
+            <th>
+              <div class="fontSubTitleStyle2">Status</div>
+            </th>
+            <th>
+              <div class="fontSubTitleStyle2">Start time</div>
+            </th>
+            <th>
+              <div class="fontSubTitleStyle2">End time</div>
+            </th>
+            <th>
+              <div class="fontSubTitleStyle2">Action</div>
+            </th>
           </tr>
         </thead>
-        <tbody>
+        <tbody *ngFor="let item of adsList">
           <tr class="row-spacing">
-            <td>EMRG–001</td>
+            <td>{{item.title}}</td>
             <td>
-              Traffic Alert – Road Closure<br />
-              <small class="text-muted">Main Street closed due to maintenance. Use alternate routes.</small>
+              {{item.description}}<br />
             </td>
-            <td><span class="badge bg-danger">High</span></td>
-            <td>2024-01-15 10:30</td>
-            <td><i class="bi bi-broadcast-pin text-success me-1"></i> 35/42</td>
-            <td>Traffic Control</td>
+            <td>{{item.media_type}}</td>
+            <td><span class="badge" [ngClass]="item.status=='approved'?'bg-success':'bg-danger'">{{ item.status === 'approved' ? 'Active' : 'disabled' }}</span></td>
+            <td>{{item.start_time|date:"d MMMM y 'at' h:mma"}}</td>
+            <td>{{item.end_time|date:"d MMMM y 'at' h:mma"}}</td>
             <td>
-              <button class="btn btn-danger btn-sm">
-                <i class="bi bi-stop-circle me-1"></i> Stop
+              <button class="btn" [ngClass]="item.status=='approved'?'btn-danger btn-sm':'btn-success btn-sm'">
+                <i class="bi" [ngClass]="item.status=='approved'?'bi-stop-circle':'bi-play-circle'"></i> {{ item.status === 'approved' ? 'Disable' : 'Activate' }}
               </button>
             </td>
           </tr>
-          <tr class="row-spacing">
-            <td>EMRG–002</td>
-            <td>
-              Weather Warning – Heavy Rain<br />
-              <small class="text-muted">Heavy rainfall expected. Drive safely and avoid low-lying areas.</small>
-            </td>
-            <td><span class="badge bg-warning text-dark">Medium</span></td>
-            <td>2024-01-15 09:15</td>
-            <td><i class="bi bi-broadcast-pin text-success me-1"></i> 42/42</td>
-            <td>Weather Service</td>
-            <td>
-              <button class="btn btn-danger btn-sm">
-                <i class="bi bi-stop-circle me-1"></i> Stop
-              </button>
-            </td>
-          </tr>
+
         </tbody>
       </table>
     </div>

@@ -114,7 +114,7 @@ export class Dashboard {
   getScreenStatusStyle(status: string): any {
     // active, paused, offline
     switch (status) {
-      case 'paused':
+      case 'pause':
         return { backgroundColor: 'rgb(236, 235, 235)', color: '#000000' };
       case 'active':
         return { backgroundColor: 'rgb(0, 205, 130)', color: '#ffffff' };
@@ -129,7 +129,7 @@ export class Dashboard {
     switch (status) {
       case 'active':
         return 'fa-play';
-      case 'paused':
+      case 'pause':
         return 'fa-pause';
       case 'offline':
         return 'fa-circle-exclamation';

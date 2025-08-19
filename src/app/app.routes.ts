@@ -11,6 +11,7 @@ import { EmergencyAds } from './emergency-ads/emergency-ads';
 import { Settings } from './settings/settings';
 import { Analytics } from './analytics/analytics';
 import { AuthGuard } from './auth-guard';
+import { ViewAllAdsComponent } from './view-all-ads-component/view-all-ads-component';
 
 export const routes: Routes = [
   {
@@ -32,7 +33,16 @@ export const routes: Routes = [
       {
         path: 'dashboard',
         component: Dashboard,
-        canActivate:[AuthGuard]
+        canActivate:[AuthGuard],
+        children:[
+          {
+          path:'viewAllAds',
+          component:ViewAllAdsComponent,
+          canActivate:[AuthGuard],
+        
+          }
+          
+        ]
       },
       {
         path: 'manageScreens',

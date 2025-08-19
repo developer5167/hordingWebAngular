@@ -1,18 +1,18 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { Snackbar } from './snackbar';
+import { ViewAllAdsComponent } from './view-all-ads-component';
 
-describe('Snackbar', () => {
-  let component: Snackbar;
-  let fixture: ComponentFixture<Snackbar>;
+describe('ViewAllAdsComponent', () => {
+  let component: ViewAllAdsComponent;
+  let fixture: ComponentFixture<ViewAllAdsComponent>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [Snackbar]
+      imports: [ViewAllAdsComponent]
     })
     .compileComponents();
 
-    fixture = TestBed.createComponent(Snackbar);
+    fixture = TestBed.createComponent(ViewAllAdsComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();
   });

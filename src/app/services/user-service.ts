@@ -63,9 +63,70 @@ export class UserService {
       headers: this.getDataWithHeaders(),
     });
   }
-  postAdStatus(ad_id:any,status:any): Observable<any> {
-    return this.http.post(this.apiUrl + '/approveRejectAd',{'status':status,'ad_id':ad_id}, {
+  postAdStatus(ad_id: any, status: any): Observable<any> {
+    return this.http.post(
+      this.apiUrl + '/approveRejectAd',
+      { status: status, ad_id: ad_id },
+      {
+        headers: this.getDataWithHeaders(),
+      }
+    );
+  }
+  postDeviceAction(device_id: any, status: any): Observable<any> {
+    return this.http.post(
+      this.apiUrl + '/deviceAction',
+      { status: status, device_id: device_id },
+      {
+        headers: this.getDataWithHeaders(),
+      }
+    );
+  }
+  enableEmergencyMode(device_id: any, mode: any): Observable<any> {
+    return this.http.post(
+      this.apiUrl + '/enableEmergencyMode',
+      { status: mode, device_id: device_id },
+      {
+        headers: this.getDataWithHeaders(),
+      }
+    );
+  }
+  checkDeviceStatus(device_id: any): Observable<any> {
+    return this.http.get(
+      this.apiUrl + '/checkDeviceStatus?device_id=' + device_id,
+      {
+        headers: this.getDataWithHeaders(),
+      }
+    );
+  }
+  getDevices() {
+    return this.http.get(this.apiUrl + '/getDevices', {
       headers: this.getDataWithHeaders(),
     });
+  }
+  getEmergencyAds(id: any) {
+    return this.http.get(this.apiUrl + '/getEmergencyAds?id=' + id, {
+      headers: this.getDataWithHeaders(),
+    });
+  }
+  saveDevice(location: any) {
+    console.log(this.apiUrl + '/saveDevice?status=not started&location='+location);
+    
+    return this.http.get(
+      this.apiUrl + '/saveDevice?status=not started&location='+location,
+      { headers: this.getDataWithHeaders() }
+    );
+  }
+  deleteDevice(id: any) {
+    console.log(this.apiUrl + '/deleteDevice?id='+id);
+    return this.http.get(
+      this.apiUrl + '/deleteDevice?id='+id,
+      { headers: this.getDataWithHeaders() }
+    );
+  }
+  saveUserRole(data:any) {
+    return this.http.post(
+      this.apiUrl + '/createRole',data,
+      { headers: this.getDataWithHeaders() }
+    );
   }
 }

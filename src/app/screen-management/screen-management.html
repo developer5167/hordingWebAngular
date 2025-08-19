@@ -5,9 +5,40 @@
       <h3 class="fw-bold mb-1">Screen Management</h3>
       <small class="text-muted">Monitor and manage your digital screens across all locations</small>
     </div>
-    <button class="btn btn-primary">
-      <i class="bi bi-plus-lg me-1"></i> Add New Screen
-    </button>
+    <p-button data-bs-toggle="modal" data-bs-target="#openAddScreenModel" label="Add New Screen" size="small">
+      <i class="bi bi-plus-lg me-1"></i>
+    </p-button>
+
+    <div class="modal fade" id="openAddScreenModel" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1"
+      aria-labelledby="staticBackdropLabel" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable modal-l">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h1 class="modal-title fs-5" id="staticBackdropLabel">Add New Device</h1>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"
+              (click)="closeModel()"></button>
+          </div>
+          <div class="modal-body">
+            <h1 class="modal-title fs-3" id="staticBackdropLabel">Enter the location name</h1>
+            <small>enter the location where you want to install this device</small><br><br>
+            <!-- <input type="text" class="form-control" [(ngModel)]="inputValue" placeholder="ex: street, pillar 4430" /> -->
+
+            <!-- <input pInputText [(ngModel)]="inputValue" type="text" pSize="large" placeholder="Large" /> -->
+
+            <p-floatlabel variant="on">
+              <input pInputText id="on_label" [(ngModel)]="inputValue" autocomplete="off" />
+              <label for="on_label">Location name</label>
+            </p-floatlabel>
+          </div>
+
+          <div class="modal-footer">
+            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+            <button type="button" class="btn btn-primary" (click)="saveDevice()" data-bs-dismiss="modal">Save</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
   </div>
 
   <!-- Stat Cards -->
@@ -63,7 +94,8 @@
       </div>
       <div class="input-group" style="max-width: 250px;">
         <span class="input-group-text bg-white border-end-0"><i class="bi bi-search"></i></span>
-        <input type="text" (keyup)="filterDevices($event)" class="form-control border-start-0" placeholder="Search screens..." />
+        <input type="text" (keyup)="filterDevices($event)" class="form-control border-start-0"
+          placeholder="Search screens..." />
       </div>
     </div>
 
@@ -82,8 +114,15 @@
               <div class="fontSubTitleStyle2">Status</div>
             </th>
             <th>
-              <div class="fontSubTitleStyle2">Actions</div>
+              <div class="fontSubTitleStyle2">Mode</div>
             </th>
+            <th>
+              <div class="fontSubTitleStyle2">Action</div>
+            </th>
+            <th>
+              <div class="fontSubTitleStyle2">Emergency Actions</div>
+            </th>
+
             <th>
               <div class="fontSubTitleStyle2">More</div>
             </th>
@@ -99,23 +138,32 @@
               <div style="color: rgb(0, 180, 108); "> {{item.device_status |titlecase}}</div>
             </td>
             <td>
-              <div><a href="javascript:void(0)" style="color: rgb(0, 187, 255);"
-                  (click)="handleMainAction(item.device_status,getMainActionText(item.device_status))">
+              <div style="color: rgb(0, 180, 108); "> {{emergencyMode(item.emergency_mode) |titlecase}}</div>
+            </td>
+            <td>
+              <div *ngIf="checkAndHide(item.device_status)"><a href="javascript:void(0)"
+                  style="color: rgb(0, 187, 255);" *ngIf="shouldShowPauseActive(item.device_status)"
+                  (click)="handleMainAction(item.device_id,getMainActionText(item.device_status))">
                   <i class="fa-solid" [ngClass]="getIcon(item.device_status)"></i>
                   {{ getMainActionText(item.device_status) }}
-                </a>
-                |
-
-                <a href="javascript:void(0)" style="color: red;" *ngIf="shouldShowDisconnect(item.device_status)"
-                  (click)="disconnectDevice(item)">
-                  <i class="icon-disconnect"></i> Disconnect
                 </a>
               </div>
             </td>
             <td>
-              <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#staticBackdrop"
-                (click)="bindClickedItem(item)">
-                View
+              <button type="button" class="btn" [ngClass]="getButtonMode(item.emergency_mode)"
+                (click)="disconnectDevice(item.device_id,item.emergency_mode)" *ngIf="checkAndHide(item.device_status)">
+                {{ emergencyModeText(!item.emergency_mode) }}
+              </button>
+            </td>
+            <td>
+              <button type="button" class="btn btn-danger btn-sm" (click)="deleteDevice(item)"
+                *ngIf="!checkAndHide(item.device_status)">
+                Remove
+              </button>
+              <button type="button" class="btn btn-primary btn-sm" data-bs-toggle="modal"
+                data-bs-target="#staticBackdrop" (click)="bindClickedItem(item)"
+                *ngIf="checkAndHide(item.device_status)">
+                View ads
               </button>
 
               <!-- Modal -->
@@ -124,80 +172,62 @@
                 <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable modal-xl">
                   <div class="modal-content">
                     <div class="modal-header">
-                      <h1 class="modal-title fs-5" id="staticBackdropLabel">{{clickedItem?.device_name}}</h1>
+                      <h1 class="modal-title fs-5" id="staticBackdropLabel">{{clickedItem?.device_name}} | {{
+                        clickedItem?.device_id}}</h1>
                       <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"
                         (click)="closeModel()"></button>
                     </div>
                     <div class="modal-body">
-                      <div class="container py-4">
-                        <h2 class="fw-bold mb-4">Device Preview</h2>
+                      <div class="table-responsive">
+                        <table class="table table-hover bg-white">
+                          <thead class="table-light">
+                            <tr>
+                              <th>
+                                <div class="fontSubTitleStyle2">Title</div>
+                              </th>
+                              <th>
+                                <div class="fontSubTitleStyle2">Description</div>
+                              </th>
+                              <th>
+                                <div class="fontSubTitleStyle2">Media Type</div>
+                              </th>
+                              <th>
+                                <div class="fontSubTitleStyle2">Status</div>
+                              </th>
+                              <th>
+                                <div class="fontSubTitleStyle2">Start | End</div>
+                              </th>
+                              <th>
+                                <div class="fontSubTitleStyle2">Actions</div>
+                              </th>
+                            </tr>
+                          </thead>
+                          <tbody>
+                            <tr class="row-spacing" *ngFor="let adItem of clickedItem?.ads">
+                              <td>
+                                <div class="p-1">{{adItem?.title}}</div>
+                              </td>
+                              <td><i class="bi bi-geo-alt-fill text-primary me-1"></i>{{adItem.description}}</td>
+                              <td>
+                                <div style="color: rgb(0, 0, 0); "> {{adItem.media_type |titlecase}}</div>
+                              </td>
+                              <td>
+                                <div style="color: rgb(0, 180, 108); "> {{adItem.status=='in_review'?'In
+                                  Review':adItem.status |titlecase}}</div>
+                              </td>
+                              <td>
+                                <div style="color: rgb(0, 0, 0); "> {{adItem.started_at | date: "d MMMM y 'at' h:mma"}}
+                                  | {{adItem.end_time |date: "d MMMM y 'at' h:mma"}}</div>
+                              </td>
 
-                        <!-- Media Preview (Image or Video) -->
-                        <div class="rounded overflow-hidden mb-4">
-                          <img *ngIf="clickedItem?.media_type === 'image'" [src]="clickedItem?.media_url"
-                            class="w-100 object-fit-cover" style="height: 500px;" />
-                          <video *ngIf="clickedItem?.media_type !== 'image'" [src]="videoUrl" controls
-                            class="w-100 object-fit-cover" style="height: 500px;"></video>
-                        </div>
+                              <td>
+                                <button class="btn btn-success btn-sm" (click)="setSelectedMedia(adItem)"><i
+                                    class="bi bi-check-circle me-1"></i>Preview</button>
 
-                        <!-- Device Details -->
-                        <h5 class="fw-bold mb-3">Device Details</h5>
-
-                        <div class="row border-top pt-3 mb-2">
-                          <div class="col-md-6 mb-3">
-                            <label class="text-muted fw-semibold">Device ID</label>
-                            <div>{{ clickedItem?.device_id }}</div>
-                          </div>
-                          <div class="col-md-6 mb-3">
-                            <label class="text-muted fw-semibold">Title</label>
-                            <div>{{ clickedItem?.title }}</div>
-                          </div>
-
-                          <div class="col-md-6 mb-3">
-                            <label class="text-muted fw-semibold">Description</label>
-                            <div>{{ clickedItem?.description }}</div>
-                          </div>
-                          <div class="col-md-6 mb-3">
-                            <label class="text-muted fw-semibold">Status</label>
-                            <div>{{ clickedItem?.status }}</div>
-                          </div>
-
-                          <div class="col-md-6 mb-3">
-                            <label class="text-muted fw-semibold">Media Type</label>
-                            <div>{{ clickedItem?.media_type }}</div>
-                          </div>
-                          <div class="col-md-6 mb-3">
-                            <label class="text-muted fw-semibold">Start Time</label>
-                            <div>{{ clickedItem?.start_time }}</div>
-                          </div>
-
-                          <div class="col-md-6 mb-3">
-                            <label class="text-muted fw-semibold">End Time</label>
-                            <div>{{ clickedItem?.end_time }}</div>
-                          </div>
-                          <div class="col-md-6 mb-3">
-                            <label class="text-muted fw-semibold">Created At</label>
-                            <div>{{ clickedItem?.created_at }}</div>
-                          </div>
-
-                          <div class="col-md-6 mb-3">
-                            <label class="text-muted fw-semibold">Device Name</label>
-                            <div>{{ clickedItem?.device_name }}</div>
-                          </div>
-                          <div class="col-md-6 mb-3">
-                            <label class="text-muted fw-semibold">Location</label>
-                            <div>{{ clickedItem?.location }}</div>
-                          </div>
-
-                          <div class="col-md-6 mb-3">
-                            <label class="text-muted fw-semibold">Device Status</label>
-                            <div>{{ clickedItem?.device_status }}</div>
-                          </div>
-                          <div class="col-md-6 mb-3">
-                            <label class="text-muted fw-semibold">Registered At</label>
-                            <div>{{ clickedItem?.registered_at }}</div>
-                          </div>
-                        </div>
+                              </td>
+                            </tr>
+                          </tbody>
+                        </table>
                       </div>
 
 

@@ -10,7 +10,6 @@ import { AuthService } from '../services/auth-service';
 import { FormValidationService } from '../services/form-validation.service';
 import { CommonModule } from '@angular/common';
 import { UserService } from '../services/user-service';
-import { MatSnackBar } from '@angular/material/snack-bar';
 
 @Component({
   selector: 'app-login',
@@ -24,7 +23,6 @@ export class Login {
     public router: Router,
     private _formValidationService: FormValidationService,
     private _userService:UserService,
-    private snackBar: MatSnackBar
   ) {}
   loginForm!: FormGroup;
   errors: { [key: string]: string } = {};
@@ -74,12 +72,6 @@ export class Login {
         if(res.token){
         sessionStorage.setItem('userData', JSON.stringify(res));
         sessionStorage.setItem('isLogin', 'true');
-         this.snackBar.open('Success', 'Close', {
-        duration: 2000,
-        horizontalPosition: 'right',
-        verticalPosition: 'top',
-        panelClass: ['custom-snackbar-panel']
-      });
         this.router.navigate(['/dashboard']);
         }else{
           window.alert(res.message)

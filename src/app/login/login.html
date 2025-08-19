@@ -1,18 +1,18 @@
 <div class="container py-5 min-vh-100 d-flex align-items-center justify-content-center">
   <div class="card shadow-lg border-0 w-100" style="max-width: 900px; border-radius: 1rem;">
     <div class="row g-0">
-      
-      <!-- Left section --> 
-      <div class="col-md-6 bg-light p-5 d-flex flex-column justify-content-center d-none d-lg-block" >
+
+      <!-- Left section -->
+      <div class="col-md-6 bg-light p-5 d-flex flex-column justify-content-center d-none d-lg-block">
         <div class="m-5">
           <div class="bg-primary rounded-circle d-inline-block" style="width: 14px; height: 14px;"></div>
-        
-        <h3 class="fw-bold">Let us help you run your<br /> hoarding business.</h3>
-        <p class="text-muted mt-2">
-          Our registration process is quick and easy, taking<br />
-          no more than 10 minutes to complete.
-        </p>
-</div>
+
+          <h3 class="fw-bold">Let us help you run your<br /> hoarding business.</h3>
+          <p class="text-muted mt-2">
+            Our registration process is quick and easy, taking<br />
+            no more than 10 minutes to complete.
+          </p>
+        </div>
         <!-- <div class="card bg-dark text-white mt-4 p-3 border-0 rounded">
           <blockquote class="blockquote mb-2 fs-6">
             <p>
@@ -36,17 +36,19 @@
         <form [formGroup]="loginForm">
           <div class="mb-1">
             <label class="form-label">Email</label>
-            <input type="email" class="form-control" placeholder="alex@example.com" name="email" formControlName="email"/>
+            <input type="email" class="form-control" placeholder="alex@example.com" name="email"
+              formControlName="email" />
             <small style="font-size: x-small;" *ngIf="errors['email']" class="text-danger">{{ errors['email'] }}</small>
           </div>
 
           <div class="mb-1">
             <label class="form-label">Password</label>
             <div class="input-group">
-              <input type="password" class="form-control" name="password" formControlName="password"/>
+              <input type="password" class="form-control" name="password" formControlName="password" />
               <!-- <span class="input-group-text text-success bg-white border-start-0">Strong!</span> -->
             </div>
-            <small style="font-size: x-small;" *ngIf="errors['password']" class="text-danger">{{ errors['password'] }}</small>
+            <small style="font-size: x-small;" *ngIf="errors['password']" class="text-danger">{{ errors['password']
+              }}</small>
           </div>
 
           <div class="d-grid mt-4">
