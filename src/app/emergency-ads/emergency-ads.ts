@@ -10,10 +10,11 @@ import { FormsModule } from '@angular/forms';
   styleUrl: './emergency-ads.css',
 })
 export class EmergencyAds {
-  constructor(private _userService: UserService) {}
+  constructor(private _userService: UserService) { }
   loadingStatus = {
     deviceLoading: false,
     emergencySearching: false,
+    changeEmergencyAdStatus: false,
   };
   devicesList = [
     {
@@ -26,7 +27,7 @@ export class EmergencyAds {
       emergency_mode: false,
     },
   ];
-  adsList:any
+  adsList: any
   query = '';
 
   showSuggestions = false;
@@ -118,5 +119,31 @@ export class EmergencyAds {
         this.loadingStatus.deviceLoading = false;
       },
     });
+  }
+  checkStatusAndUpdate(status: any, ad_id: any) {debugger
+    this.loadingStatus.changeEmergencyAdStatus = true;
+    this._userService.updateEmergencyAdStatus(ad_id, !status).subscribe({
+      next: (result: any) => {
+        const index = this.adsList.findIndex(
+          (d: any) => d.id === result.id
+        );
+        console.log(index+"  "+this.adsList[index] +"  "+result);
+        
+        if (index !== -1) {
+          this.adsList[index] = result;
+        } else {
+          this.adsList.push(result);
+        }
+        this.loadingStatus.changeEmergencyAdStatus = false;
+      },
+      error: () => {
+        this.loadingStatus.changeEmergencyAdStatus = false;
+
+      },
+      complete: () => {
+        this.loadingStatus.changeEmergencyAdStatus = false;
+      },
+    });
+
   }
 }

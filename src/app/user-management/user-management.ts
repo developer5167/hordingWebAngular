@@ -15,6 +15,7 @@ import { InputGroupAddonModule } from 'primeng/inputgroupaddon';
 import { SelectModule } from 'primeng/select';
 import { FormValidationService } from '../services/form-validation.service';
 import { UserService } from '../services/user-service';
+import { CommonModule } from '@angular/common';
 
 @Component({
   selector: 'app-user-management',
@@ -24,10 +25,10 @@ import { UserService } from '../services/user-service';
     FormsModule,
     ButtonModule,
     InputTextModule,
-    FloatLabel,
     InputGroupModule,
     InputTextModule,
     InputGroupAddonModule,
+    CommonModule,
     SelectModule,
     ReactiveFormsModule,
   ],
@@ -36,13 +37,15 @@ import { UserService } from '../services/user-service';
 })
 export class UserManagement {
   errors: { [key: string]: string } = {};
+  clickedItem: any;
   constructor(
     public _fb: FormBuilder,
     private _formValidationService: FormValidationService,
     private _userService: UserService
-  ) {}
+  ) { }
   addUserForm!: FormGroup;
   visible = false;
+  deleteAlert = false;
   name = '';
   selectedRole: any;
   email = '';
@@ -51,6 +54,12 @@ export class UserManagement {
   mobileNumber = '';
   role = '';
 
+  loadingStatus = {
+    getUsersLoading: false,
+  };
+
+
+  userRolesList: any
   roles: any[] = [
     { name: 'admin', value: 'admin' },
     { name: 'reviewer', value: 'reviewer' },
@@ -70,6 +79,7 @@ export class UserManagement {
     });
     this._formValidationService.isFormInvalid(this.addUserForm);
     this.BlurEventAllControll(this.addUserForm);
+    this.getUsersBasedOnRoles();
   }
   BlurEventAllControll(fromgroup: FormGroup) {
     Object.keys(fromgroup.controls).forEach((key: string) => {
@@ -107,7 +117,7 @@ export class UserManagement {
         return;
       }
       console.log(this.addUserForm.controls['mobileNumber'].value);
-      
+
       if (!this.addUserForm.controls['mobileNumber'].value) {
         console.log('please enter valid mobile number');
         return;
@@ -123,14 +133,107 @@ export class UserManagement {
       this._userService.saveUserRole(data).subscribe({
         next: (res) => {
           this.closeDailoge();
+          this.getUsersBasedOnRoles()
         },
-        error: (error) => {},
-        complete: () => {},
+        error: (error) => { },
+        complete: () => { },
       });
     }
   }
+  getUsersBasedOnRoles() {
+    this.loadingStatus.getUsersLoading = true;
+    this._userService.getUsersBasedOnRoles().subscribe({
+
+      next: (res: any) => {
+        const userData = sessionStorage.getItem('userData') ?? '{}';
+        const jsonObject = JSON.parse(userData);
+        const user_id = jsonObject.user_id;
+        // console.log(user_id);
+        // console.log(res);
+
+        this.userRolesList = res
+        this.loadingStatus.getUsersLoading = false;
+        const index = this.userRolesList.findIndex(
+          (d: any) =>d.id == user_id
+        );
+        console.log(index);
+        
+        if (index !== -1) {
+          this.userRolesList.splice(index, 1);;
+        } else {
+          this.userRolesList = res
+        }
+      },
+
+      error: () => {
+        this.loadingStatus.getUsersLoading = false;
+
+      },
+
+      complete: () => {
+        this.loadingStatus.getUsersLoading = false;
+
+      },
+
+    })
+
+  }
+  checkStatusAndUpdate(status: any, ad_id: any) {
+    debugger
+    console.log(status);
+
+    this.loadingStatus.getUsersLoading = true;
+    this._userService.updateUserRole(ad_id, !status).subscribe({
+      next: (result: any) => {
+        const index = this.userRolesList.findIndex(
+          (d: any) => d.id === result.id
+        );
+        console.log(index + "  " + this.userRolesList[index] + "  " + result);
+
+        if (index !== -1) {
+          this.userRolesList[index] = result;
+        } else {
+          this.userRolesList.push(result);
+        }
+        this.loadingStatus.getUsersLoading = false;
+      },
+      error: () => {
+        this.loadingStatus.getUsersLoading = false;
+
+      },
+      complete: () => {
+        this.loadingStatus.getUsersLoading = false;
+      },
+    });
+
+  }
+
   closeDailoge() {
     this.visible = false;
     this.addUserForm.reset();
+  }
+  deleteUser() {
+    this.loadingStatus.getUsersLoading = true;
+    this._userService.deleteUser(this.clickedItem).subscribe({
+
+      next: (res) => {
+        this.loadingStatus.getUsersLoading = false;
+        this.deleteAlert = false
+        this.getUsersBasedOnRoles()
+
+      },
+      error: (error) => {
+        this.loadingStatus.getUsersLoading = false;
+
+      },
+      complete: () => {
+        this.loadingStatus.getUsersLoading = false;
+      }
+
+    })
+  }
+  showConfirmationDialog(id: any) {
+    this.clickedItem = id
+    this.deleteAlert = true
   }
 }

@@ -74,12 +74,12 @@
               {{item.description}}<br />
             </td>
             <td>{{item.media_type}}</td>
-            <td><span class="badge" [ngClass]="item.status=='approved'?'bg-success':'bg-danger'">{{ item.status === 'approved' ? 'Active' : 'disabled' }}</span></td>
+            <td ><span class="badge" [ngClass]="item.status==true?'bg-success':'bg-danger'">{{ item.status === true ? 'Active' : 'disabled' }} </span></td>
             <td>{{item.start_time|date:"d MMMM y 'at' h:mma"}}</td>
             <td>{{item.end_time|date:"d MMMM y 'at' h:mma"}}</td>
             <td>
-              <button class="btn" [ngClass]="item.status=='approved'?'btn-danger btn-sm':'btn-success btn-sm'">
-                <i class="bi" [ngClass]="item.status=='approved'?'bi-stop-circle':'bi-play-circle'"></i> {{ item.status === 'approved' ? 'Disable' : 'Activate' }}
+              <button (click)="checkStatusAndUpdate(item.status,item.id)" class="btn" [ngClass]="item.status==true?'btn-danger btn-sm':'btn-success btn-sm'">
+                <i class="bi" [ngClass]="item.status==true?'bi-stop-circle':'bi-play-circle'"></i> {{ item.status === true ? 'Disable' : 'Activate' }}
               </button>
             </td>
           </tr>

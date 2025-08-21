@@ -129,4 +129,26 @@ export class UserService {
       { headers: this.getDataWithHeaders() }
     );
   }
+   updateEmergencyAdStatus(id: any,status:any) {
+    return this.http.get(this.apiUrl + '/updateEmergencyAdStatus?id='+id+"&status="+status, {
+      headers: this.getDataWithHeaders(),
+    });
+  }
+    updateUserRole(id: any,status:any) {
+    return this.http.get(this.apiUrl + '/updateUserRole?id='+id+"&isactive="+status, {
+      headers: this.getDataWithHeaders(),
+    });
+  }
+  getUsersBasedOnRoles() {
+    return this.http.get(this.apiUrl + '/getUsersBasedOnRoles', {
+      headers: this.getDataWithHeaders(),
+    });
+  }
+  
+  deleteUser(id:any) {
+    return this.http.get(this.apiUrl + '/deleteUserRole?id='+id, {
+      headers: this.getDataWithHeaders(),
+    });
+  
+}
 }
